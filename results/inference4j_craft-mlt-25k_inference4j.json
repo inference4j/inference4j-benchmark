@@ -1,0 +1,53 @@
+{
+  "inference4j_model_id" : "inference4j/craft-mlt-25k",
+  "framework" : "inference4j",
+  "model_name" : "CRAFT MLT-25K",
+  "task_type" : "text-detection",
+  "device" : "cpu",
+  "input_description" : "text.jpg (1280px longest side)",
+  "load_seconds" : 0.018629,
+  "warmup_runs" : 1,
+  "measured_runs" : 10,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.767316
+  }, {
+    "run" : 2,
+    "seconds" : 0.77398
+  }, {
+    "run" : 3,
+    "seconds" : 0.78579
+  }, {
+    "run" : 4,
+    "seconds" : 0.821318
+  }, {
+    "run" : 5,
+    "seconds" : 0.777852
+  }, {
+    "run" : 6,
+    "seconds" : 0.778714
+  }, {
+    "run" : 7,
+    "seconds" : 0.810626
+  }, {
+    "run" : 8,
+    "seconds" : 0.762365
+  }, {
+    "run" : 9,
+    "seconds" : 0.782489
+  }, {
+    "run" : 10,
+    "seconds" : 0.787459
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.784791,
+    "trimmed_mean_seconds" : 0.783028,
+    "std_seconds" : 0.018334,
+    "min_seconds" : 0.762365,
+    "max_seconds" : 0.821318
+  },
+  "metadata" : {
+    "java_version" : "17.0.17",
+    "timestamp" : "2026-02-19T16:01:18.589729Z"
+  }
+}

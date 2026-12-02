@@ -1,0 +1,53 @@
+{
+  "inference4j_model_id" : "inference4j/distilbert-base-uncased-finetuned-sst-2-english",
+  "framework" : "inference4j",
+  "model_name" : "DistilBERT SST-2",
+  "task_type" : "text-classification",
+  "device" : "cpu",
+  "input_description" : "8-word sentiment sentence",
+  "load_seconds" : 0.105401,
+  "warmup_runs" : 1,
+  "measured_runs" : 10,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.003246
+  }, {
+    "run" : 2,
+    "seconds" : 0.003655
+  }, {
+    "run" : 3,
+    "seconds" : 0.003365
+  }, {
+    "run" : 4,
+    "seconds" : 0.003554
+  }, {
+    "run" : 5,
+    "seconds" : 0.005614
+  }, {
+    "run" : 6,
+    "seconds" : 0.003175
+  }, {
+    "run" : 7,
+    "seconds" : 0.002978
+  }, {
+    "run" : 8,
+    "seconds" : 0.003324
+  }, {
+    "run" : 9,
+    "seconds" : 0.003299
+  }, {
+    "run" : 10,
+    "seconds" : 0.003355
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.003556,
+    "trimmed_mean_seconds" : 0.003372,
+    "std_seconds" : 7.47E-4,
+    "min_seconds" : 0.002978,
+    "max_seconds" : 0.005614
+  },
+  "metadata" : {
+    "java_version" : "17.0.17",
+    "timestamp" : "2026-02-19T16:01:24.397791Z"
+  }
+}

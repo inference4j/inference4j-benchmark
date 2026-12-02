@@ -1,0 +1,68 @@
+{
+  "inference4j_model_id": "inference4j/craft-mlt-25k",
+  "framework": "onnxruntime",
+  "model_name": "CRAFT",
+  "task_type": "text-detection",
+  "device": "cpu",
+  "input_description": "text.jpg",
+  "load_seconds": 0.111848,
+  "warmup_runs": 1,
+  "measured_runs": 10,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.966735
+    },
+    {
+      "run": 2,
+      "seconds": 0.945764
+    },
+    {
+      "run": 3,
+      "seconds": 0.953852
+    },
+    {
+      "run": 4,
+      "seconds": 0.933935
+    },
+    {
+      "run": 5,
+      "seconds": 0.947307
+    },
+    {
+      "run": 6,
+      "seconds": 0.958038
+    },
+    {
+      "run": 7,
+      "seconds": 0.953699
+    },
+    {
+      "run": 8,
+      "seconds": 0.929487
+    },
+    {
+      "run": 9,
+      "seconds": 0.981503
+    },
+    {
+      "run": 10,
+      "seconds": 0.960127
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 0.953045,
+    "trimmed_mean_seconds": 0.952432,
+    "std_seconds": 0.015201,
+    "min_seconds": 0.929487,
+    "max_seconds": 0.981503
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "timestamp": "2026-02-19T15:41:32.520458+00:00",
+    "torch_version": "2.10.0",
+    "transformers_version": "4.45.2",
+    "sentence_transformers_version": "5.2.3",
+    "ultralytics_version": "8.4.14"
+  }
+}
