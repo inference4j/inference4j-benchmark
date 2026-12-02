@@ -1,0 +1,273 @@
+[
+  {
+    "model_id": "inference4j/all-MiniLM-L6-v2",
+    "label": "all-MiniLM-L6-v2",
+    "frameworks": {
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 1.03,
+        "p95_ms": 1.13,
+        "mean_ms": 1.041,
+        "measured_runs": 50,
+        "load_seconds": 0.761646
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 0.934,
+        "p95_ms": 1.024,
+        "mean_ms": 0.945,
+        "measured_runs": 50,
+        "load_seconds": 0.068673
+      },
+      "original": {
+        "framework": "sentence-transformers",
+        "median_ms": 2.649,
+        "p95_ms": 2.72,
+        "mean_ms": 2.658,
+        "measured_runs": 50,
+        "load_seconds": 0.649711
+      }
+    },
+    "original": "sentence-transformers"
+  },
+  {
+    "model_id": "inference4j/ms-marco-MiniLM-L-6-v2",
+    "label": "ms-marco-MiniLM-L-6-v2",
+    "frameworks": {
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 1.095,
+        "p95_ms": 1.195,
+        "mean_ms": 1.106,
+        "measured_runs": 50,
+        "load_seconds": 0.805097
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 1.084,
+        "p95_ms": 1.191,
+        "mean_ms": 1.097,
+        "measured_runs": 50,
+        "load_seconds": 0.063655
+      },
+      "original": {
+        "framework": "sentence-transformers",
+        "median_ms": 2.74,
+        "p95_ms": 2.847,
+        "mean_ms": 2.748,
+        "measured_runs": 50,
+        "load_seconds": 0.402203
+      }
+    },
+    "original": "sentence-transformers"
+  },
+  {
+    "model_id": "inference4j/distilbert-base-uncased-finetuned-sst-2-english",
+    "label": "DistilBERT SST-2",
+    "frameworks": {
+      "original": {
+        "framework": "huggingface",
+        "median_ms": 6.298,
+        "p95_ms": 6.601,
+        "mean_ms": 6.335,
+        "measured_runs": 50,
+        "load_seconds": 0.122727
+      },
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 2.458,
+        "p95_ms": 2.592,
+        "mean_ms": 2.468,
+        "measured_runs": 50,
+        "load_seconds": 0.871097
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 2.582,
+        "p95_ms": 2.928,
+        "mean_ms": 2.612,
+        "measured_runs": 50,
+        "load_seconds": 0.104913
+      }
+    },
+    "original": "huggingface"
+  },
+  {
+    "model_id": "inference4j/silero-vad",
+    "label": "Silero VAD",
+    "frameworks": {
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 21.566,
+        "p95_ms": 22.331,
+        "mean_ms": 21.525,
+        "measured_runs": 50,
+        "load_seconds": 0.754462
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 19.58,
+        "p95_ms": 20.264,
+        "mean_ms": 19.723,
+        "measured_runs": 50,
+        "load_seconds": 0.036599
+      },
+      "original": {
+        "framework": "silero",
+        "median_ms": 22.698,
+        "p95_ms": 23.414,
+        "mean_ms": 22.753,
+        "measured_runs": 50,
+        "load_seconds": 0.202462
+      }
+    },
+    "original": "silero"
+  },
+  {
+    "model_id": "inference4j/efficientnet-lite4",
+    "label": "EfficientNet-Lite4",
+    "frameworks": {
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 10.423,
+        "p95_ms": 10.648,
+        "mean_ms": 10.345,
+        "measured_runs": 50,
+        "load_seconds": 0.680203
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 10.284,
+        "p95_ms": 10.495,
+        "mean_ms": 10.251,
+        "measured_runs": 50,
+        "load_seconds": 0.028111
+      },
+      "original": {
+        "framework": "timm",
+        "median_ms": 254.401,
+        "p95_ms": 265.441,
+        "mean_ms": 255.647,
+        "measured_runs": 50,
+        "load_seconds": 0.236365
+      }
+    },
+    "original": "timm"
+  },
+  {
+    "model_id": "inference4j/resnet50-v1-7",
+    "label": "ResNet-50",
+    "frameworks": {
+      "original": {
+        "framework": "huggingface",
+        "median_ms": 14.583,
+        "p95_ms": 14.895,
+        "mean_ms": 14.585,
+        "measured_runs": 50,
+        "load_seconds": 0.227189
+      },
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 11.441,
+        "p95_ms": 11.56,
+        "mean_ms": 11.404,
+        "measured_runs": 50,
+        "load_seconds": 0.699998
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 12.06,
+        "p95_ms": 12.245,
+        "mean_ms": 12.063,
+        "measured_runs": 50,
+        "load_seconds": 0.044238
+      }
+    },
+    "original": "huggingface"
+  },
+  {
+    "model_id": "inference4j/clip-vit-base-patch32",
+    "label": "CLIP ViT-B/32",
+    "frameworks": {
+      "original": {
+        "framework": "huggingface",
+        "median_ms": 24.984,
+        "p95_ms": 25.922,
+        "mean_ms": 25.194,
+        "measured_runs": 50,
+        "load_seconds": 0.307831
+      },
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 33.68,
+        "p95_ms": 36.826,
+        "mean_ms": 34.126,
+        "measured_runs": 50,
+        "load_seconds": 0.973533
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 34.653,
+        "p95_ms": 42.868,
+        "mean_ms": 35.424,
+        "measured_runs": 50,
+        "load_seconds": 0.233408
+      }
+    },
+    "original": "huggingface"
+  },
+  {
+    "model_id": "inference4j/wav2vec2-base-960h",
+    "label": "Wav2Vec2 Base",
+    "frameworks": {
+      "original": {
+        "framework": "huggingface",
+        "median_ms": 113.621,
+        "p95_ms": 119.146,
+        "mean_ms": 114.433,
+        "measured_runs": 50,
+        "load_seconds": 0.372379
+      },
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 264.152,
+        "p95_ms": 273.096,
+        "mean_ms": 264.23,
+        "measured_runs": 50,
+        "load_seconds": 0.808514
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 266.448,
+        "p95_ms": 296.307,
+        "mean_ms": 269.567,
+        "measured_runs": 50,
+        "load_seconds": 0.126488
+      }
+    },
+    "original": "huggingface"
+  },
+  {
+    "model_id": "inference4j/craft-mlt-25k",
+    "label": "CRAFT MLT-25K",
+    "frameworks": {
+      "inference4j": {
+        "framework": "inference4j",
+        "median_ms": 583.993,
+        "p95_ms": 600.364,
+        "mean_ms": 585.678,
+        "measured_runs": 50,
+        "load_seconds": 0.676518
+      },
+      "python-onnxruntime": {
+        "framework": "python-onnxruntime",
+        "median_ms": 609.513,
+        "p95_ms": 621.94,
+        "mean_ms": 607.294,
+        "measured_runs": 50,
+        "load_seconds": 0.026093
+      }
+    },
+    "original": null
+  }
+]

@@ -47,13 +47,13 @@ public class EfficientNetBenchmark implements Benchmark {
                 "inference4j/efficientnet-lite4",
                 "EfficientNet-Lite4",
                 "image-classification",
-                "cat.jpg (280x280 RGB)",
+                "cat.jpg (decoded), 224x224 NHWC; timed: preprocessing, inference, top-5; JPEG decoding excluded",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> EfficientNetClassifier.builder().build(),
+                () -> EfficientNetClassifier.builder().sessionOptions(Threads.PINNED).build(),
                 model -> lastResult = model.classify(image));
     }
 

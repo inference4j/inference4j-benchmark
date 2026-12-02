@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from harness import create_parser, run_benchmark, finish
+from harness import create_parser, run_benchmark, finish, pin_torch_threads
 
 import numpy as np
 import soundfile as sf
@@ -21,7 +21,7 @@ import torch
 
 INFERENCE4J_MODEL_ID = "inference4j/silero-vad"
 FIXTURES_DIR = Path(__file__).resolve().parent.parent.parent / "fixtures"
-AUDIO_PATH = FIXTURES_DIR / "speech.wav"
+AUDIO_PATH = FIXTURES_DIR / "speech-16k.wav"
 
 
 def _load_audio_tensor(path, target_sr=16000):
@@ -40,6 +40,7 @@ def _load_audio_tensor(path, target_sr=16000):
 def main():
     parser = create_parser("Benchmark Silero VAD voice activity detection")
     args = parser.parse_args()
+    pin_torch_threads()
 
     audio_tensor = _load_audio_tensor(AUDIO_PATH)
 
@@ -59,8 +60,11 @@ def main():
         task_type="voice-activity-detection",
         load_fn=load_fn,
         infer_fn=infer_fn,
-        input_description="speech.wav (16kHz mono)",
+        input_description="speech-16k.wav, 11 s, decoded 16 kHz mono samples; timed: "
+                          "get_speech_timestamps (PyTorch JIT model, 512-sample windows, segments); "
+                          "WAV decoding excluded",
         warmup=args.warmup,
+        warmup_seconds=args.warmup_seconds,
         runs=args.runs,
         device="cpu",
         framework="silero",

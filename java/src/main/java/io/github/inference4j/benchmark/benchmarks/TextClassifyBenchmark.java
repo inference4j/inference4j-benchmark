@@ -44,13 +44,13 @@ public class TextClassifyBenchmark implements Benchmark {
                 "inference4j/distilbert-base-uncased-finetuned-sst-2-english",
                 "DistilBERT SST-2",
                 "text-classification",
-                "8-word sentiment sentence",
+                "8-word sentence; timed: tokenization, inference, softmax",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> DistilBertTextClassifier.builder().build(),
+                () -> DistilBertTextClassifier.builder().sessionOptions(Threads.PINNED).build(),
                 model -> lastResult = model.classify(INPUT_TEXT));
     }
 

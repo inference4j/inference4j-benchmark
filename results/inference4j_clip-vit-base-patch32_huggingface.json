@@ -4,65 +4,239 @@
   "model_name": "openai/clip-vit-base-patch32",
   "task_type": "zero-shot-image-classification",
   "device": "cpu",
-  "input_description": "cat.jpg + 3 candidate labels",
-  "load_seconds": 0.334001,
-  "warmup_runs": 1,
-  "measured_runs": 10,
+  "input_description": "cat.jpg (decoded) + 3 candidate labels; timed: transformers pipeline call (preprocessing, image and text encoders, softmax); JPEG decoding excluded",
+  "load_seconds": 0.307831,
+  "warmup_runs": 63,
+  "measured_runs": 50,
   "runs": [
     {
       "run": 1,
-      "seconds": 0.031658
+      "seconds": 0.02498
     },
     {
       "run": 2,
-      "seconds": 0.030536
+      "seconds": 0.024939
     },
     {
       "run": 3,
-      "seconds": 0.030026
+      "seconds": 0.024821
     },
     {
       "run": 4,
-      "seconds": 0.029804
+      "seconds": 0.024516
     },
     {
       "run": 5,
-      "seconds": 0.029863
+      "seconds": 0.024699
     },
     {
       "run": 6,
-      "seconds": 0.029983
+      "seconds": 0.025185
     },
     {
       "run": 7,
-      "seconds": 0.02958
+      "seconds": 0.025365
     },
     {
       "run": 8,
-      "seconds": 0.030001
+      "seconds": 0.025402
     },
     {
       "run": 9,
-      "seconds": 0.029768
+      "seconds": 0.024916
     },
     {
       "run": 10,
-      "seconds": 0.02954
+      "seconds": 0.024772
+    },
+    {
+      "run": 11,
+      "seconds": 0.025073
+    },
+    {
+      "run": 12,
+      "seconds": 0.024988
+    },
+    {
+      "run": 13,
+      "seconds": 0.033286
+    },
+    {
+      "run": 14,
+      "seconds": 0.025063
+    },
+    {
+      "run": 15,
+      "seconds": 0.025651
+    },
+    {
+      "run": 16,
+      "seconds": 0.025194
+    },
+    {
+      "run": 17,
+      "seconds": 0.025922
+    },
+    {
+      "run": 18,
+      "seconds": 0.025536
+    },
+    {
+      "run": 19,
+      "seconds": 0.025538
+    },
+    {
+      "run": 20,
+      "seconds": 0.024729
+    },
+    {
+      "run": 21,
+      "seconds": 0.02486
+    },
+    {
+      "run": 22,
+      "seconds": 0.024701
+    },
+    {
+      "run": 23,
+      "seconds": 0.024599
+    },
+    {
+      "run": 24,
+      "seconds": 0.024801
+    },
+    {
+      "run": 25,
+      "seconds": 0.02484
+    },
+    {
+      "run": 26,
+      "seconds": 0.024692
+    },
+    {
+      "run": 27,
+      "seconds": 0.024598
+    },
+    {
+      "run": 28,
+      "seconds": 0.024785
+    },
+    {
+      "run": 29,
+      "seconds": 0.024583
+    },
+    {
+      "run": 30,
+      "seconds": 0.026341
+    },
+    {
+      "run": 31,
+      "seconds": 0.025212
+    },
+    {
+      "run": 32,
+      "seconds": 0.024845
+    },
+    {
+      "run": 33,
+      "seconds": 0.024859
+    },
+    {
+      "run": 34,
+      "seconds": 0.025201
+    },
+    {
+      "run": 35,
+      "seconds": 0.025044
+    },
+    {
+      "run": 36,
+      "seconds": 0.024906
+    },
+    {
+      "run": 37,
+      "seconds": 0.0256
+    },
+    {
+      "run": 38,
+      "seconds": 0.025566
+    },
+    {
+      "run": 39,
+      "seconds": 0.025284
+    },
+    {
+      "run": 40,
+      "seconds": 0.025032
+    },
+    {
+      "run": 41,
+      "seconds": 0.025225
+    },
+    {
+      "run": 42,
+      "seconds": 0.024632
+    },
+    {
+      "run": 43,
+      "seconds": 0.025058
+    },
+    {
+      "run": 44,
+      "seconds": 0.024742
+    },
+    {
+      "run": 45,
+      "seconds": 0.025017
+    },
+    {
+      "run": 46,
+      "seconds": 0.025003
+    },
+    {
+      "run": 47,
+      "seconds": 0.024639
+    },
+    {
+      "run": 48,
+      "seconds": 0.025033
+    },
+    {
+      "run": 49,
+      "seconds": 0.024483
+    },
+    {
+      "run": 50,
+      "seconds": 0.024949
     }
   ],
   "statistics": {
-    "mean_seconds": 0.030076,
-    "trimmed_mean_seconds": 0.029945,
-    "std_seconds": 0.000622,
-    "min_seconds": 0.02954,
-    "max_seconds": 0.031658
+    "mean_seconds": 0.025194,
+    "trimmed_mean_seconds": 0.02504,
+    "std_seconds": 0.001226,
+    "min_seconds": 0.024483,
+    "max_seconds": 0.033286,
+    "median_seconds": 0.024984,
+    "p95_seconds": 0.025922
   },
   "metadata": {
     "python_version": "3.13.0",
-    "timestamp": "2026-02-19T15:41:20.144086+00:00",
     "torch_version": "2.10.0",
     "transformers_version": "4.45.2",
-    "sentence_transformers_version": "5.2.3",
-    "ultralytics_version": "8.4.14"
+    "tokenizers_version": "0.20.3",
+    "numpy_version": "2.4.2",
+    "pillow_version": "12.1.1",
+    "torch_intra_op_threads": 4,
+    "torch_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-02T17:29:28.722006+00:00",
+    "min_warmup_seconds": 2.0
   }
 }

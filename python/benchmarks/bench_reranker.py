@@ -13,19 +13,20 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from harness import create_parser, run_benchmark, finish
+from harness import create_parser, run_benchmark, finish, pin_torch_threads
 
 from sentence_transformers import CrossEncoder
 
 MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 INFERENCE4J_MODEL_ID = "inference4j/ms-marco-MiniLM-L-6-v2"
-QUERY = "How many people live in Berlin?"
-DOCUMENT = "Berlin has a population of 3,520,031."
+QUERY = "What is the capital of France?"
+DOCUMENT = "Paris is the capital and most populous city of France."
 
 
 def main():
     parser = create_parser("Benchmark cross-encoder reranking with ms-marco-MiniLM-L-6-v2")
     args = parser.parse_args()
+    pin_torch_threads()
 
     def load_fn():
         return CrossEncoder(MODEL_NAME, device="cpu")
@@ -39,8 +40,10 @@ def main():
         task_type="cross-encoder-reranking",
         load_fn=load_fn,
         infer_fn=infer_fn,
-        input_description="Query-document pair",
+        input_description="query + document pair; timed: CrossEncoder.predict (tokenization, "
+                          "inference; returns the raw logit)",
         warmup=args.warmup,
+        warmup_seconds=args.warmup_seconds,
         runs=args.runs,
         device="cpu",
         framework="sentence-transformers",

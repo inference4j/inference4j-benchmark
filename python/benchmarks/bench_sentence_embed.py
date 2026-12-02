@@ -13,18 +13,19 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from harness import create_parser, run_benchmark, finish
+from harness import create_parser, run_benchmark, finish, pin_torch_threads
 
 from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 INFERENCE4J_MODEL_ID = "inference4j/all-MiniLM-L6-v2"
-INPUT_TEXT = "This framework generates embeddings for each input sentence"
+INPUT_TEXT = "The quick brown fox jumps over the lazy dog nearby."
 
 
 def main():
     parser = create_parser("Benchmark sentence embeddings with all-MiniLM-L6-v2")
     args = parser.parse_args()
+    pin_torch_threads()
 
     def load_fn():
         return SentenceTransformer(MODEL_NAME, device="cpu")
@@ -38,8 +39,10 @@ def main():
         task_type="sentence-embeddings",
         load_fn=load_fn,
         infer_fn=infer_fn,
-        input_description="Single sentence (10 words)",
+        input_description="10-word sentence; timed: SentenceTransformer.encode (tokenization, "
+                          "inference, mean pooling, L2 normalization)",
         warmup=args.warmup,
+        warmup_seconds=args.warmup_seconds,
         runs=args.runs,
         device="cpu",
         framework="sentence-transformers",

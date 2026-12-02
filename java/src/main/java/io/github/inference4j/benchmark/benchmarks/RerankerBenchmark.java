@@ -42,13 +42,13 @@ public class RerankerBenchmark implements Benchmark {
                 "inference4j/ms-marco-MiniLM-L-6-v2",
                 "ms-marco-MiniLM-L-6-v2",
                 "cross-encoder-reranking",
-                "query + document pair",
+                "query + document pair; timed: tokenization, inference, sigmoid",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> MiniLMSearchReranker.builder().build(),
+                () -> MiniLMSearchReranker.builder().sessionOptions(Threads.PINNED).build(),
                 model -> lastScore = model.score(QUERY, DOCUMENT));
     }
 

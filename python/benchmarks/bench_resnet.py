@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from harness import create_parser, run_benchmark, finish
+from harness import create_parser, run_benchmark, finish, pin_torch_threads
 
 from PIL import Image
 from transformers import pipeline
@@ -27,6 +27,7 @@ IMAGE_PATH = FIXTURES_DIR / "cat.jpg"
 def main():
     parser = create_parser("Benchmark ResNet-50 image classification")
     args = parser.parse_args()
+    pin_torch_threads()
 
     image = Image.open(IMAGE_PATH).convert("RGB")
 
@@ -42,8 +43,10 @@ def main():
         task_type="image-classification",
         load_fn=load_fn,
         infer_fn=infer_fn,
-        input_description="cat.jpg (224x224 RGB)",
+        input_description="cat.jpg (decoded), microsoft/resnet-50 (PyTorch, ResNet v1.5); timed: "
+                          "transformers pipeline call (preprocessing, inference, top-5); JPEG decoding excluded",
         warmup=args.warmup,
+        warmup_seconds=args.warmup_seconds,
         runs=args.runs,
         device="cpu",
         framework="huggingface",

@@ -1,191 +1,111 @@
-"""Compare Python and Java benchmark results and generate charts.
+"""Join the per-model latency results of both harnesses and print a comparison table.
 
-Reads all JSON files from ../results/ (the repository results folder), joins on inference4j_model_id,
-and produces a comparison table and bar chart.
+Reads results/inference4j_<model>_<framework>.json and groups them by inference4j model id into three columns:
+inference4j (Java), python-onnxruntime (the same ONNX file in Python) and the model's original Python library
+(any other framework name: huggingface, sentence-transformers, timm, silero). Models without a Python result,
+such as the object detector runs, are left out. Writes results/comparison.json; charts come from charts.py.
 
 Usage:
   python compare.py
   python compare.py --results-dir ../results
-  python compare.py --no-chart
 """
 
 import argparse
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+JAVA = "inference4j"
+ORT = "python-onnxruntime"
+ORIGINAL = "original"
+
+# Display order and short names
+MODELS = {
+    "inference4j/all-MiniLM-L6-v2": "all-MiniLM-L6-v2",
+    "inference4j/ms-marco-MiniLM-L-6-v2": "ms-marco-MiniLM-L-6-v2",
+    "inference4j/distilbert-base-uncased-finetuned-sst-2-english": "DistilBERT SST-2",
+    "inference4j/silero-vad": "Silero VAD",
+    "inference4j/efficientnet-lite4": "EfficientNet-Lite4",
+    "inference4j/resnet50-v1-7": "ResNet-50",
+    "inference4j/clip-vit-base-patch32": "CLIP ViT-B/32",
+    "inference4j/wav2vec2-base-960h": "Wav2Vec2 Base",
+    "inference4j/craft-mlt-25k": "CRAFT MLT-25K",
+}
 
 
-def load_results(results_dir: str) -> list[dict]:
-    """Load all benchmark result JSON files."""
-    results_path = Path(results_dir)
-    if not results_path.exists():
-        print(f"Results directory not found: {results_path}")
-        sys.exit(1)
-
+def load_results(results_dir: Path) -> list[dict]:
     results = []
-    for f in sorted(results_path.glob("*.json")):
-        if f.name == "comparison.json":
-            continue
+    for f in sorted(results_dir.glob("inference4j_*.json")):
         with open(f) as fh:
             results.append(json.load(fh))
     return results
 
 
-def group_by_model(results: list[dict]) -> dict[str, dict[str, dict]]:
-    """Group results by inference4j_model_id and framework.
-
-    Returns: {model_id: {framework: result_dict}}
-    """
-    grouped = defaultdict(dict)
-    for r in results:
-        model_id = r["inference4j_model_id"]
-        framework = r["framework"]
-        grouped[model_id][framework] = r
-    return dict(grouped)
-
-
-def print_comparison_table(grouped: dict[str, dict[str, dict]]) -> None:
-    """Print a side-by-side comparison table."""
-    print(f"\n{'='*100}")
-    print("COMPARISON: Python vs Java")
-    print(f"{'='*100}")
-
-    header = (f"{'Model ID':<45} {'Python (ms)':>12} {'Java (ms)':>11} "
-              f"{'Speedup':>8} {'Framework':<20}")
-    print(header)
-    print("-" * len(header))
-
-    for model_id in sorted(grouped.keys()):
-        frameworks = grouped[model_id]
-
-        # Find Python and Java results
-        py_result = None
-        java_result = None
-        for fw, r in frameworks.items():
-            # Java results will have framework like "inference4j"
-            if fw == "inference4j":
-                java_result = r
-            else:
-                py_result = r
-
-        py_ms = py_result["statistics"]["trimmed_mean_seconds"] * 1000 if py_result else None
-        java_ms = java_result["statistics"]["trimmed_mean_seconds"] * 1000 if java_result else None
-
-        py_str = f"{py_ms:.1f}" if py_ms is not None else "—"
-        java_str = f"{java_ms:.1f}" if java_ms is not None else "—"
-
-        if py_ms and java_ms:
-            speedup = py_ms / java_ms
-            speedup_str = f"{speedup:.2f}x"
-        else:
-            speedup_str = "—"
-
-        fw_str = py_result["framework"] if py_result else (java_result["framework"] if java_result else "")
-
-        # Truncate model ID if needed
-        display_id = model_id if len(model_id) <= 44 else model_id[:41] + "..."
-
-        print(f"{display_id:<45} {py_str:>12} {java_str:>11} {speedup_str:>8} {fw_str:<20}")
+def per_model_rows(results_dir: Path) -> list[dict]:
+    """One row per model that has a Java and at least one Python result, in display order."""
+    grouped: dict[str, dict] = {}
+    for r in load_results(results_dir):
+        stats = r["statistics"]
+        if "median_seconds" not in stats:
+            continue
+        column = r["framework"] if r["framework"] in (JAVA, ORT) else ORIGINAL
+        row = grouped.setdefault(r["inference4j_model_id"], {"frameworks": {}, "original": None})
+        row["frameworks"][column] = {
+            "framework": r["framework"],
+            "median_ms": round(stats["median_seconds"] * 1000, 3),
+            "p95_ms": round(stats["p95_seconds"] * 1000, 3),
+            "mean_ms": round(stats["mean_seconds"] * 1000, 3),
+            "measured_runs": r["measured_runs"],
+            "load_seconds": r["load_seconds"],
+        }
+        if column == ORIGINAL:
+            row["original"] = r["framework"]
+        if column == JAVA:
+            row["metadata"] = r["metadata"]
+    rows = []
+    for model_id, row in grouped.items():
+        if JAVA not in row["frameworks"] or len(row["frameworks"]) < 2:
+            continue
+        rows.append({"model_id": model_id, "label": MODELS.get(model_id, model_id.split("/")[-1]), **row})
+    order = list(MODELS)
+    rows.sort(key=lambda r: order.index(r["model_id"]) if r["model_id"] in order else len(order))
+    return rows
 
 
-def generate_chart(grouped: dict[str, dict[str, dict]], output_dir: str) -> None:
-    """Generate a bar chart comparing Python vs Java latency."""
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-    except ImportError:
-        print("\nmatplotlib not installed — skipping chart generation.")
-        print("Install with: pip install matplotlib")
-        return
-
-    models = []
-    py_times = []
-    java_times = []
-
-    for model_id in sorted(grouped.keys()):
-        frameworks = grouped[model_id]
-        py_result = None
-        java_result = None
-        for fw, r in frameworks.items():
-            if fw == "inference4j":
-                java_result = r
-            else:
-                py_result = r
-
-        short_name = model_id.split("/")[-1]
-        models.append(short_name)
-        py_times.append(py_result["statistics"]["trimmed_mean_seconds"] * 1000 if py_result else 0)
-        java_times.append(java_result["statistics"]["trimmed_mean_seconds"] * 1000 if java_result else 0)
-
-    x = range(len(models))
-    width = 0.35
-
-    fig, ax = plt.subplots(figsize=(14, 7))
-
-    if any(t > 0 for t in py_times):
-        bars_py = ax.bar([i - width / 2 for i in x], py_times, width, label="Python (HuggingFace)", color="#FF6B35")
-    if any(t > 0 for t in java_times):
-        bars_java = ax.bar([i + width / 2 for i in x], java_times, width, label="Java (inference4j)", color="#2196F3")
-
-    ax.set_ylabel("Latency (ms)")
-    ax.set_title("Inference Latency: Python vs Java")
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(models, rotation=45, ha="right")
-    ax.legend()
-    ax.grid(axis="y", alpha=0.3)
-
-    plt.tight_layout()
-    chart_path = Path(output_dir) / "comparison_chart.png"
-    plt.savefig(chart_path, dpi=150)
-    print(f"\nChart saved to: {chart_path}")
-    plt.close()
-
-
-def export_comparison(grouped: dict[str, dict[str, dict]], output_dir: str) -> None:
-    """Export comparison data as JSON."""
-    comparisons = []
-    for model_id in sorted(grouped.keys()):
-        frameworks = grouped[model_id]
-        entry = {"inference4j_model_id": model_id, "frameworks": {}}
-        for fw, r in frameworks.items():
-            entry["frameworks"][fw] = {
-                "trimmed_mean_ms": r["statistics"]["trimmed_mean_seconds"] * 1000,
-                "mean_ms": r["statistics"]["mean_seconds"] * 1000,
-                "std_ms": r["statistics"]["std_seconds"] * 1000,
-                "load_seconds": r["load_seconds"],
-            }
-        comparisons.append(entry)
-
-    output_path = Path(output_dir) / "comparison.json"
-    with open(output_path, "w") as f:
-        json.dump(comparisons, f, indent=2)
-    print(f"Comparison JSON saved to: {output_path}")
+def _cell(row: dict, column: str) -> str:
+    v = row["frameworks"].get(column)
+    return f"{v['median_ms']:.2f} / {v['p95_ms']:.2f}" if v else "-"
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compare Python vs Java benchmark results")
+    parser = argparse.ArgumentParser(description="Compare Java and Python per-model latency results")
     parser.add_argument("--results-dir", default=str(RESULTS_DIR), help="Results directory")
-    parser.add_argument("--no-chart", action="store_true", help="Skip chart generation")
     args = parser.parse_args()
+    results_dir = Path(args.results_dir)
 
-    results = load_results(args.results_dir)
-    if not results:
-        print("No result files found.")
+    rows = per_model_rows(results_dir)
+    if not rows:
+        print("No per-model results with both a Java and a Python run.")
         sys.exit(1)
 
-    print(f"Loaded {len(results)} result files.")
+    header = f"{'Model':<24} {'inference4j':>17} {'Python ORT':>17} {'Python original':>17}  {'library':<22} " \
+             f"{'i4j / ORT':>9}"
+    print("Median / p95 latency in ms")
+    print(header)
+    print("-" * len(header))
+    for row in rows:
+        java = row["frameworks"][JAVA]["median_ms"]
+        ort = row["frameworks"].get(ORT, {}).get("median_ms")
+        ratio = f"{java / ort:.2f}x" if ort else "-"
+        print(f"{row['label']:<24} {_cell(row, JAVA):>17} {_cell(row, ORT):>17} {_cell(row, ORIGINAL):>17}  "
+              f"{row['original'] or '-':<22} {ratio:>9}")
 
-    grouped = group_by_model(results)
-    print_comparison_table(grouped)
-
-    if not args.no_chart:
-        generate_chart(grouped, args.results_dir)
-
-    export_comparison(grouped, args.results_dir)
+    out = results_dir / "comparison.json"
+    with open(out, "w") as f:
+        json.dump([{k: v for k, v in r.items() if k != "metadata"} for r in rows], f, indent=2)
+        f.write("\n")
+    print(f"\nSaved {out}")
 
 
 if __name__ == "__main__":

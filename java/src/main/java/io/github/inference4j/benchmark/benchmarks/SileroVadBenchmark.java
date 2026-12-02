@@ -19,6 +19,8 @@ package io.github.inference4j.benchmark.benchmarks;
 import io.github.inference4j.audio.SileroVadDetector;
 import io.github.inference4j.audio.VoiceSegment;
 import io.github.inference4j.benchmark.*;
+import io.github.inference4j.preprocessing.audio.AudioData;
+import io.github.inference4j.preprocessing.audio.AudioLoader;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -43,20 +45,22 @@ public class SileroVadBenchmark implements Benchmark {
 
     @Override
     public BenchmarkResult run(int warmupRuns, int measuredRuns) {
-        Path audioPath = extractFixture("/fixtures/speech.wav", ".wav");
+        // Decoded 16 kHz mono samples, as on the Python side: WAV decoding stays out of the timed span
+        AudioData audio = AudioLoader.load(extractFixture("/fixtures/speech-16k.wav", ".wav"));
 
         BenchmarkConfig config = new BenchmarkConfig(
                 "inference4j/silero-vad",
                 "Silero VAD",
                 "voice-activity-detection",
-                "speech.wav (16kHz mono)",
+                "speech-16k.wav, 11 s, decoded 16 kHz mono samples; timed: 512-sample windows through the "
+                        + "model, segment extraction; WAV decoding excluded",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> SileroVadDetector.builder().build(),
-                model -> lastResult = model.detect(audioPath));
+                () -> SileroVadDetector.builder().sessionOptions(Threads.PINNED).build(),
+                model -> lastResult = model.detect(audio.samples(), audio.sampleRate()));
     }
 
     @Override

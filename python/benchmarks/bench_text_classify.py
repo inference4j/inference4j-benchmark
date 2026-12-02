@@ -13,18 +13,19 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from harness import create_parser, run_benchmark, finish
+from harness import create_parser, run_benchmark, finish, pin_torch_threads
 
 from transformers import pipeline
 
 MODEL_NAME = "distilbert-base-uncased-finetuned-sst-2-english"
 INFERENCE4J_MODEL_ID = "inference4j/distilbert-base-uncased-finetuned-sst-2-english"
-INPUT_TEXT = "I love this product, it's absolutely wonderful!"
+INPUT_TEXT = "I love this movie, it was absolutely fantastic!"
 
 
 def main():
     parser = create_parser("Benchmark text classification with DistilBERT SST-2")
     args = parser.parse_args()
+    pin_torch_threads()
 
     def load_fn():
         return pipeline("text-classification", model=MODEL_NAME, device="cpu")
@@ -38,8 +39,10 @@ def main():
         task_type="text-classification",
         load_fn=load_fn,
         infer_fn=infer_fn,
-        input_description="Single sentence (8 words)",
+        input_description="8-word sentence; timed: transformers pipeline call (tokenization, "
+                          "inference, softmax)",
         warmup=args.warmup,
+        warmup_seconds=args.warmup_seconds,
         runs=args.runs,
         device="cpu",
         framework="huggingface",

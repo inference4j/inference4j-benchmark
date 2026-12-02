@@ -31,8 +31,6 @@ public class BenchmarkRunner {
     static {
         REGISTRY.put("resnet", ResNetBenchmark::new);
         REGISTRY.put("efficientnet", EfficientNetBenchmark::new);
-        REGISTRY.put("yolov8", YoloV8Benchmark::new);
-        REGISTRY.put("yolo26", Yolo26Benchmark::new);
         REGISTRY.put("craft", CraftBenchmark::new);
         REGISTRY.put("clip", ClipBenchmark::new);
         REGISTRY.put("wav2vec2", Wav2Vec2Benchmark::new);
@@ -43,8 +41,9 @@ public class BenchmarkRunner {
     }
 
     public static void main(String[] args) {
-        int warmup = 2;
-        int runs = 5;
+        int warmup = 5;
+        int runs = 50;
+        double warmupSeconds = 2.0;
         String outputDir = "../results";
         String benchmarkName = "all";
         boolean json = false;
@@ -53,6 +52,7 @@ public class BenchmarkRunner {
             switch (args[i]) {
                 case "--warmup" -> warmup = Integer.parseInt(args[++i]);
                 case "--runs" -> runs = Integer.parseInt(args[++i]);
+                case "--warmup-seconds" -> warmupSeconds = Double.parseDouble(args[++i]);
                 case "--output-dir" -> outputDir = args[++i];
                 case "--benchmark" -> benchmarkName = args[++i];
                 case "--json" -> json = true;
@@ -78,8 +78,9 @@ public class BenchmarkRunner {
             toRun = Map.of(benchmarkName, supplier);
         }
 
-        System.out.printf("Running %d benchmark(s) with %d warmup, %d measured runs%n%n",
-                toRun.size(), warmup, runs);
+        BenchmarkHarness.setMinWarmupSeconds(warmupSeconds);
+        System.out.printf("Running %d benchmark(s) with at least %d warm-up runs and %.1f s of warm-up, "
+                + "%d measured runs%n%n", toRun.size(), warmup, warmupSeconds, runs);
 
         Map<String, BenchmarkResult> results = new LinkedHashMap<>();
         Map<String, String> failures = new LinkedHashMap<>();
@@ -114,7 +115,7 @@ public class BenchmarkRunner {
     private static void printSummary(Map<String, BenchmarkResult> results,
                                       Map<String, String> failures) {
         System.out.println("=== Summary ===");
-        System.out.printf("%-20s %-12s %-12s %-12s%n", "Benchmark", "Load (ms)", "Mean (ms)", "Trimmed (ms)");
+        System.out.printf("%-20s %-12s %-12s %-12s%n", "Benchmark", "Load (ms)", "Median (ms)", "p95 (ms)");
         System.out.println("-".repeat(60));
 
         for (var entry : results.entrySet()) {
@@ -122,8 +123,8 @@ public class BenchmarkRunner {
             System.out.printf("%-20s %-12.1f %-12.3f %-12.3f%n",
                     entry.getKey(),
                     r.getLoadSeconds() * 1000,
-                    r.getStatistics().meanSeconds() * 1000,
-                    r.getStatistics().trimmedMeanSeconds() * 1000);
+                    r.getStatistics().medianSeconds() * 1000,
+                    r.getStatistics().p95Seconds() * 1000);
         }
 
         if (!failures.isEmpty()) {
@@ -137,8 +138,9 @@ public class BenchmarkRunner {
 
     private static void printUsage() {
         System.err.println("Usage: BenchmarkRunner [options]");
-        System.err.println("  --warmup N       Number of warmup runs (default: 2)");
-        System.err.println("  --runs N         Number of measured runs (default: 5)");
+        System.err.println("  --warmup N       Number of warmup runs (default: 5)");
+        System.err.println("  --runs N         Number of measured runs (default: 50)");
+        System.err.println("  --warmup-seconds S  Minimum warm-up time in seconds (default: 2)");
         System.err.println("  --output-dir DIR Output directory (default: ../results)");
         System.err.println("  --benchmark NAME Run specific benchmark (default: all)");
         System.err.println("  --json           Print JSON to stdout");

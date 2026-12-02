@@ -1,68 +1,241 @@
 {
   "inference4j_model_id": "inference4j/efficientnet-lite4",
   "framework": "timm",
-  "model_name": "efficientnet_lite0",
+  "model_name": "tf_efficientnet_lite4",
   "task_type": "image-classification",
   "device": "cpu",
-  "input_description": "cat.jpg (224x224 RGB)",
-  "load_seconds": 0.149769,
-  "warmup_runs": 1,
-  "measured_runs": 10,
+  "input_description": "cat.jpg (decoded), 224x224 (timm default 380x380); timed: timm transform (resize, center crop, normalize) and inference; JPEG decoding excluded",
+  "load_seconds": 0.236365,
+  "warmup_runs": 8,
+  "measured_runs": 50,
   "runs": [
     {
       "run": 1,
-      "seconds": 0.255608
+      "seconds": 0.260794
     },
     {
       "run": 2,
-      "seconds": 0.267353
+      "seconds": 0.265441
     },
     {
       "run": 3,
-      "seconds": 0.256761
+      "seconds": 0.257536
     },
     {
       "run": 4,
-      "seconds": 0.254468
+      "seconds": 0.273662
     },
     {
       "run": 5,
-      "seconds": 0.253514
+      "seconds": 0.266107
     },
     {
       "run": 6,
-      "seconds": 0.254219
+      "seconds": 0.260431
     },
     {
       "run": 7,
-      "seconds": 0.253732
+      "seconds": 0.258547
     },
     {
       "run": 8,
-      "seconds": 0.253134
+      "seconds": 0.26134
     },
     {
       "run": 9,
-      "seconds": 0.253696
+      "seconds": 0.262873
     },
     {
       "run": 10,
-      "seconds": 0.260314
+      "seconds": 0.252566
+    },
+    {
+      "run": 11,
+      "seconds": 0.260731
+    },
+    {
+      "run": 12,
+      "seconds": 0.254845
+    },
+    {
+      "run": 13,
+      "seconds": 0.254833
+    },
+    {
+      "run": 14,
+      "seconds": 0.253842
+    },
+    {
+      "run": 15,
+      "seconds": 0.25466
+    },
+    {
+      "run": 16,
+      "seconds": 0.255136
+    },
+    {
+      "run": 17,
+      "seconds": 0.25322
+    },
+    {
+      "run": 18,
+      "seconds": 0.253438
+    },
+    {
+      "run": 19,
+      "seconds": 0.254367
+    },
+    {
+      "run": 20,
+      "seconds": 0.253457
+    },
+    {
+      "run": 21,
+      "seconds": 0.253541
+    },
+    {
+      "run": 22,
+      "seconds": 0.253093
+    },
+    {
+      "run": 23,
+      "seconds": 0.25542
+    },
+    {
+      "run": 24,
+      "seconds": 0.255295
+    },
+    {
+      "run": 25,
+      "seconds": 0.255507
+    },
+    {
+      "run": 26,
+      "seconds": 0.254802
+    },
+    {
+      "run": 27,
+      "seconds": 0.254227
+    },
+    {
+      "run": 28,
+      "seconds": 0.253369
+    },
+    {
+      "run": 29,
+      "seconds": 0.253067
+    },
+    {
+      "run": 30,
+      "seconds": 0.252154
+    },
+    {
+      "run": 31,
+      "seconds": 0.25466
+    },
+    {
+      "run": 32,
+      "seconds": 0.251841
+    },
+    {
+      "run": 33,
+      "seconds": 0.252273
+    },
+    {
+      "run": 34,
+      "seconds": 0.251578
+    },
+    {
+      "run": 35,
+      "seconds": 0.254447
+    },
+    {
+      "run": 36,
+      "seconds": 0.253566
+    },
+    {
+      "run": 37,
+      "seconds": 0.251902
+    },
+    {
+      "run": 38,
+      "seconds": 0.256381
+    },
+    {
+      "run": 39,
+      "seconds": 0.254566
+    },
+    {
+      "run": 40,
+      "seconds": 0.252734
+    },
+    {
+      "run": 41,
+      "seconds": 0.252618
+    },
+    {
+      "run": 42,
+      "seconds": 0.252684
+    },
+    {
+      "run": 43,
+      "seconds": 0.253674
+    },
+    {
+      "run": 44,
+      "seconds": 0.256814
+    },
+    {
+      "run": 45,
+      "seconds": 0.25356
+    },
+    {
+      "run": 46,
+      "seconds": 0.254435
+    },
+    {
+      "run": 47,
+      "seconds": 0.254082
+    },
+    {
+      "run": 48,
+      "seconds": 0.25381
+    },
+    {
+      "run": 49,
+      "seconds": 0.254678
+    },
+    {
+      "run": 50,
+      "seconds": 0.25376
     }
   ],
   "statistics": {
-    "mean_seconds": 0.25628,
-    "trimmed_mean_seconds": 0.255289,
-    "std_seconds": 0.004445,
-    "min_seconds": 0.253134,
-    "max_seconds": 0.267353
+    "mean_seconds": 0.255647,
+    "trimmed_mean_seconds": 0.255357,
+    "std_seconds": 0.00425,
+    "min_seconds": 0.251578,
+    "max_seconds": 0.273662,
+    "median_seconds": 0.254401,
+    "p95_seconds": 0.265441
   },
   "metadata": {
     "python_version": "3.13.0",
-    "timestamp": "2026-02-19T15:41:38.773087+00:00",
     "torch_version": "2.10.0",
-    "transformers_version": "4.45.2",
-    "sentence_transformers_version": "5.2.3",
-    "ultralytics_version": "8.4.14"
+    "timm_version": "1.0.24",
+    "numpy_version": "2.4.2",
+    "pillow_version": "12.1.1",
+    "torch_intra_op_threads": 4,
+    "torch_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-02T17:28:43.362008+00:00",
+    "min_warmup_seconds": 2.0
   }
 }

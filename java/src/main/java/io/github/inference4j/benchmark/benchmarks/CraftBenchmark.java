@@ -47,13 +47,14 @@ public class CraftBenchmark implements Benchmark {
                 "inference4j/craft-mlt-25k",
                 "CRAFT MLT-25K",
                 "text-detection",
-                "text.jpg (1280px longest side)",
+                "text.jpg 853x480 (decoded), resized to 1280x720, padded to 1280x736; timed: preprocessing, "
+                        + "inference, box decoding; JPEG decoding excluded",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> CraftTextDetector.builder().build(),
+                () -> CraftTextDetector.builder().sessionOptions(Threads.PINNED).build(),
                 model -> lastResult = model.detect(image));
     }
 

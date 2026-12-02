@@ -41,7 +41,7 @@ public class SentenceEmbedBenchmark implements Benchmark {
                 "inference4j/all-MiniLM-L6-v2",
                 "all-MiniLM-L6-v2",
                 "sentence-embeddings",
-                "10-word sentence",
+                "10-word sentence; timed: tokenization, inference, mean pooling, L2 normalization",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
@@ -49,6 +49,8 @@ public class SentenceEmbedBenchmark implements Benchmark {
         return BenchmarkHarness.runBenchmark(config,
                 () -> SentenceTransformerEmbedder.builder()
                         .modelId("inference4j/all-MiniLM-L6-v2")
+                        .normalize()
+                        .sessionOptions(Threads.PINNED)
                         .build(),
                 model -> lastResult = model.encode(INPUT_TEXT));
     }

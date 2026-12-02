@@ -49,13 +49,14 @@ public class ClipBenchmark implements Benchmark {
                 "inference4j/clip-vit-base-patch32",
                 "CLIP ViT-B/32",
                 "zero-shot-image-classification",
-                "cat.jpg + 3 candidate labels",
+                "cat.jpg (decoded) + 3 candidate labels; timed: preprocessing, image encoder, text encoder, "
+                        + "softmax; JPEG decoding excluded",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> ClipClassifier.builder().build(),
+                () -> ClipClassifier.builder().sessionOptions(Threads.PINNED).build(),
                 model -> lastResult = model.classify(image, LABELS));
     }
 

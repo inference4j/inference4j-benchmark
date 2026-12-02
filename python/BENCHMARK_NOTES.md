@@ -1,52 +1,61 @@
-# inference4j Benchmark Notes
+# Python benchmark notes
 
-## Benchmark Approach
+## Three runs per model
 
-The Python benchmarks use the **canonical Python frameworks** for each model — the way the community actually runs them. inference4j uses ONNX Runtime on the Java side. This comparison answers: *"How does inference4j compare to how Python developers actually run these models?"*
+Each per-model benchmark has up to three results, one process each:
 
-## Model Runtime Matrix
+| Result file suffix | Script | What runs |
+|---|---|---|
+| `_inference4j.json` | `java/` (`./gradlew run`) | the inference4j task wrapper on the ONNX file from the inference4j Hugging Face repo |
+| `_python-onnxruntime.json` | `benchmarks/bench_<model>_ort.py` | `onnxruntime` on the same ONNX file, with the same pre- and postprocessing |
+| `_<library>.json` | `benchmarks/bench_<model>.py` | the model's usual Python library, usually PyTorch |
 
-| Benchmark | Python Framework | Java Runtime (inference4j) | Same ONNX Model? |
-|-----------|-----------------|---------------------------|-------------------|
-| ResNet-50 | PyTorch (`transformers` pipeline) | ONNX Runtime | No |
-| EfficientNet-Lite4 | PyTorch (`timm`) | ONNX Runtime | No |
-| YOLOv8n | PyTorch (`ultralytics`) | ONNX Runtime | No |
-| YOLO26n | PyTorch (`transformers`, RT-DETR proxy) | ONNX Runtime | No (different model) |
-| CLIP ViT-B/32 | PyTorch (`transformers` pipeline) | ONNX Runtime | No |
-| Wav2Vec2 | PyTorch (`transformers` pipeline) | ONNX Runtime | No |
-| Silero VAD | PyTorch (`torch.hub`) | ONNX Runtime | No |
-| all-MiniLM-L6-v2 | PyTorch (`sentence-transformers`) | ONNX Runtime | No |
-| ms-marco-MiniLM-L-6-v2 | PyTorch (`sentence-transformers`) | ONNX Runtime | No |
-| DistilBERT SST-2 | PyTorch (`transformers` pipeline) | ONNX Runtime | No |
-| CRAFT | ONNX Runtime | ONNX Runtime | Yes |
+The `python-onnxruntime` run isolates the cost of the Java side (JNI, Java preprocessing, tensor copies): the graph,
+the runtime version and the thread settings are the same. The original-library run answers a different question,
+how inference4j compares with the way Python users usually run the model; the graphs differ (PyTorch kernels,
+sometimes a different checkpoint or padding strategy).
 
-## What This Measures
+The `_ort.py` scripts read the ONNX files from the inference4j model cache (`INFERENCE4J_CACHE_DIR`, else
+`~/.cache/inference4j`), so run the Java benchmark first.
 
-- **Primary question:** Framework-level comparison — inference4j (Java/ONNX) vs the standard Python developer experience
-- **Not measured:** Pure JVM vs CPython runtime overhead (would require same ONNX models + onnxruntime on both sides)
-- CRAFT is the only true apples-to-apples ONNX Runtime comparison
+## Model matrix
 
-## Generative Models (Parked)
+| Benchmark | Original library | Same ONNX file in Python ORT | Notes |
+|---|---|---|---|
+| all-MiniLM-L6-v2 | `sentence-transformers` | yes | |
+| ms-marco-MiniLM-L-6-v2 | `sentence-transformers` (`CrossEncoder`) | yes | |
+| DistilBERT SST-2 | `transformers` pipeline | yes | |
+| Silero VAD | `silero-vad` via `torch.hub` (PyTorch JIT) | yes | the library has its own segmentation rules |
+| EfficientNet-Lite4 | `timm` (`tf_efficientnet_lite4`) | yes | timm run at 224x224, the ONNX file's input size (timm's default is 380x380) |
+| ResNet-50 | `transformers` pipeline (`microsoft/resnet-50`) | yes | different checkpoint: ResNet v1.5 in PyTorch, v1 in the ONNX file |
+| CLIP ViT-B/32 | `transformers` pipeline | yes | see below |
+| Wav2Vec2 Base 960h | `transformers` pipeline | yes | |
+| CRAFT MLT-25K | none | yes | the `craft-text-detector` package does not work with current torchvision; the ORT script reimplements the reference pre- and postprocessing |
 
-Autoregressive models (Phi-Vision, Phi-3, DeepSeek) need a separate benchmark family due to:
-- Different engine: `onnxruntime-genai` vs `onnxruntime`
-- Different metrics: tokens/sec, time-to-first-token vs single-pass latency
-- Different dependencies and generation loop pattern
-- Potential for a `benchmarks_genai/` directory with its own harness
+Object detectors are not part of this suite: `java/.../detection/DetectorBenchmarkRunner.java` and `coco191/`
+measure them, see `../results/detectors-191.md`.
 
-## Initial Python Baseline Results (Feb 2026)
+## Timed span
 
-Single run, `--warmup 1 --runs 3`, CPU only, Apple Silicon:
+The same on all three runs: one call from a decoded input to the task's result. Included: preprocessing (resize,
+normalization, tokenization, tensor conversion), inference, postprocessing (softmax, pooling, CTC decoding, box
+decoding, segment extraction). Excluded: image and WAV decoding, model loading (recorded as `load_seconds`).
+Audio benchmarks start from 16 kHz mono samples (`fixtures/speech-16k.wav`), so no resampling is timed either.
 
-| Model | Framework | Mean (ms) | Trimmed Mean (ms) | Std (ms) |
-|-------|-----------|----------:|-------------------:|---------:|
-| all-MiniLM-L6-v2 | sentence-transformers | 3.4 | 3.3 | 0.3 |
-| ms-marco-MiniLM-L-6-v2 | sentence-transformers | 5.8 | 5.7 | 0.3 |
-| DistilBERT SST-2 | huggingface | 9.9 | 9.7 | 1.3 |
-| ResNet-50 | huggingface | 16.9 | 16.6 | 0.7 |
-| YOLOv8n | ultralytics | 21.8 | 21.7 | 0.1 |
-| CLIP ViT-B/32 | huggingface | 30.7 | 30.7 | 0.5 |
-| RT-DETR (YOLO26 proxy) | huggingface | 130.3 | 128.7 | 3.8 |
-| EfficientNet-Lite0 | timm | 252.8 | 243.6 | 22.7 |
+## Model-specific differences
 
-*Wav2Vec2, Silero VAD, and CRAFT results pending.*
+- **CLIP**: the `text_model.onnx` export only accepts batch size 1 and a fixed length of 77 tokens, so inference4j
+  and the onnxruntime script run the text encoder once per label on 77 tokens. The `transformers` pipeline encodes
+  the three labels as one batch padded to the longest label (about 7 tokens), which is most of its lead.
+- **Wav2Vec2**: PyTorch runs this model about 2.3x faster than ONNX Runtime 1.28 on the same machine and threads;
+  inference4j and the onnxruntime script are within 1% of each other, so the gap is in the runtime and graph, not
+  in the Java side.
+- **Silero VAD**: 344 model calls per run (one per 512-sample window). Python's onnxruntime binding has about 7 us
+  less overhead per call than the ONNX Runtime Java API, which explains the 8 to 10% gap; calling the ORT Java API
+  directly is as slow as inference4j (`./gradlew runProfile --args=silero`).
+
+## Generative models (parked)
+
+Autoregressive models (Phi-3, Phi-3.5 Vision, DeepSeek) need a separate benchmark family: a different engine
+(`onnxruntime-genai`), different metrics (tokens per second, time to first token) and a generation loop.
+`benchmark_phi_vision.py` is an early script for that.

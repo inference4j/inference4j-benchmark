@@ -1,0 +1,243 @@
+{
+  "inference4j_model_id": "inference4j/all-MiniLM-L6-v2",
+  "framework": "python-onnxruntime",
+  "model_name": "all-MiniLM-L6-v2",
+  "task_type": "sentence-embeddings",
+  "device": "cpu",
+  "input_description": "10-word sentence; timed: tokenization, inference, mean pooling, L2 normalization",
+  "load_seconds": 0.068673,
+  "warmup_runs": 2093,
+  "measured_runs": 50,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.000967
+    },
+    {
+      "run": 2,
+      "seconds": 0.000934
+    },
+    {
+      "run": 3,
+      "seconds": 0.000929
+    },
+    {
+      "run": 4,
+      "seconds": 0.000918
+    },
+    {
+      "run": 5,
+      "seconds": 0.000915
+    },
+    {
+      "run": 6,
+      "seconds": 0.000915
+    },
+    {
+      "run": 7,
+      "seconds": 0.000919
+    },
+    {
+      "run": 8,
+      "seconds": 0.000935
+    },
+    {
+      "run": 9,
+      "seconds": 0.001001
+    },
+    {
+      "run": 10,
+      "seconds": 0.001024
+    },
+    {
+      "run": 11,
+      "seconds": 0.001007
+    },
+    {
+      "run": 12,
+      "seconds": 0.000987
+    },
+    {
+      "run": 13,
+      "seconds": 0.000989
+    },
+    {
+      "run": 14,
+      "seconds": 0.000993
+    },
+    {
+      "run": 15,
+      "seconds": 0.000979
+    },
+    {
+      "run": 16,
+      "seconds": 0.000998
+    },
+    {
+      "run": 17,
+      "seconds": 0.000928
+    },
+    {
+      "run": 18,
+      "seconds": 0.000891
+    },
+    {
+      "run": 19,
+      "seconds": 0.000899
+    },
+    {
+      "run": 20,
+      "seconds": 0.000898
+    },
+    {
+      "run": 21,
+      "seconds": 0.000892
+    },
+    {
+      "run": 22,
+      "seconds": 0.000906
+    },
+    {
+      "run": 23,
+      "seconds": 0.000904
+    },
+    {
+      "run": 24,
+      "seconds": 0.000885
+    },
+    {
+      "run": 25,
+      "seconds": 0.000876
+    },
+    {
+      "run": 26,
+      "seconds": 0.000872
+    },
+    {
+      "run": 27,
+      "seconds": 0.000896
+    },
+    {
+      "run": 28,
+      "seconds": 0.001
+    },
+    {
+      "run": 29,
+      "seconds": 0.000982
+    },
+    {
+      "run": 30,
+      "seconds": 0.00099
+    },
+    {
+      "run": 31,
+      "seconds": 0.000983
+    },
+    {
+      "run": 32,
+      "seconds": 0.000995
+    },
+    {
+      "run": 33,
+      "seconds": 0.00105
+    },
+    {
+      "run": 34,
+      "seconds": 0.000979
+    },
+    {
+      "run": 35,
+      "seconds": 0.000933
+    },
+    {
+      "run": 36,
+      "seconds": 0.000903
+    },
+    {
+      "run": 37,
+      "seconds": 0.000898
+    },
+    {
+      "run": 38,
+      "seconds": 0.000897
+    },
+    {
+      "run": 39,
+      "seconds": 0.000888
+    },
+    {
+      "run": 40,
+      "seconds": 0.000891
+    },
+    {
+      "run": 41,
+      "seconds": 0.000865
+    },
+    {
+      "run": 42,
+      "seconds": 0.000873
+    },
+    {
+      "run": 43,
+      "seconds": 0.000875
+    },
+    {
+      "run": 44,
+      "seconds": 0.000955
+    },
+    {
+      "run": 45,
+      "seconds": 0.001007
+    },
+    {
+      "run": 46,
+      "seconds": 0.001003
+    },
+    {
+      "run": 47,
+      "seconds": 0.001002
+    },
+    {
+      "run": 48,
+      "seconds": 0.001004
+    },
+    {
+      "run": 49,
+      "seconds": 0.001001
+    },
+    {
+      "run": 50,
+      "seconds": 0.001033
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 0.000945,
+    "trimmed_mean_seconds": 0.000945,
+    "std_seconds": 5.2e-05,
+    "min_seconds": 0.000865,
+    "max_seconds": 0.00105,
+    "median_seconds": 0.000934,
+    "p95_seconds": 0.001024
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "onnxruntime_version": "1.28.0",
+    "torch_version": "2.10.0",
+    "transformers_version": "4.45.2",
+    "tokenizers_version": "0.20.3",
+    "numpy_version": "2.4.2",
+    "pillow_version": "12.1.1",
+    "ort_intra_op_threads": 4,
+    "ort_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-02T17:30:06.671434+00:00",
+    "min_warmup_seconds": 2.0
+  }
+}

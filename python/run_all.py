@@ -24,7 +24,7 @@ def discover_benchmarks() -> list[Path]:
     return scripts
 
 
-def run_benchmark_script(script: Path, warmup: int, runs: int, output_dir: str) -> bool:
+def run_benchmark_script(script: Path, warmup: int, runs: int, warmup_seconds: float, output_dir: str) -> bool:
     """Run a single benchmark script as a subprocess.
 
     Returns True if the script exited successfully.
@@ -33,6 +33,7 @@ def run_benchmark_script(script: Path, warmup: int, runs: int, output_dir: str) 
         sys.executable, str(script),
         "--warmup", str(warmup),
         "--runs", str(runs),
+        "--warmup-seconds", str(warmup_seconds),
         "--output-dir", output_dir,
     ]
     print(f"\n{'='*60}")
@@ -56,7 +57,7 @@ def print_summary(output_dir: str) -> None:
 
     results = []
     for f in json_files:
-        if f.name == "comparison.json":
+        if f.name in ("comparison.json",):
             continue
         with open(f) as fh:
             results.append(json.load(fh))
@@ -69,7 +70,7 @@ def print_summary(output_dir: str) -> None:
     print("BENCHMARK SUMMARY")
     print(f"{'='*80}")
 
-    header = f"{'Model':<45} {'Mean (ms)':>10} {'Trimmed (ms)':>13} {'Std (ms)':>10}"
+    header = f"{'Model':<45} {'Median (ms)':>12} {'p95 (ms)':>10} {'Std (ms)':>10}"
     print(header)
     print("-" * len(header))
 
@@ -78,19 +79,22 @@ def print_summary(output_dir: str) -> None:
         name = f"{r['model_name']} [{r['framework']}]"
         if len(name) > 44:
             name = name[:41] + "..."
-        print(f"{name:<45} {stats['mean_seconds']*1000:>10.1f} "
-              f"{stats['trimmed_mean_seconds']*1000:>13.1f} "
-              f"{stats['std_seconds']*1000:>10.1f}")
+        if "median_seconds" not in stats:
+            continue
+        print(f"{name:<45} {stats['median_seconds']*1000:>12.2f} "
+              f"{stats['p95_seconds']*1000:>10.2f} "
+              f"{stats['std_seconds']*1000:>10.2f}")
 
     print(f"\nResults saved to: {results_path}/")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Run all inference4j benchmarks")
-    parser.add_argument("--warmup", type=int, default=2, help="Number of warmup runs")
-    parser.add_argument("--runs", type=int, default=5, help="Number of measured runs")
+    parser.add_argument("--warmup", type=int, default=5, help="Number of warmup runs")
+    parser.add_argument("--runs", type=int, default=50, help="Number of measured runs")
+    parser.add_argument("--warmup-seconds", type=float, default=2.0, help="Minimum warm-up time in seconds")
     parser.add_argument("--output-dir", default=str(RESULTS_DIR), help="Output directory")
-    parser.add_argument("--skip", nargs="*", default=[], help="Benchmark names to skip (e.g., craft yolo26)")
+    parser.add_argument("--skip", nargs="*", default=[], help="Benchmark names to skip (e.g., craft clip_ort)")
     args = parser.parse_args()
 
     scripts = discover_benchmarks()
@@ -114,7 +118,7 @@ def main():
             skipped += 1
             continue
 
-        ok = run_benchmark_script(script, args.warmup, args.runs, args.output_dir)
+        ok = run_benchmark_script(script, args.warmup, args.runs, args.warmup_seconds, args.output_dir)
         if ok:
             succeeded += 1
         else:

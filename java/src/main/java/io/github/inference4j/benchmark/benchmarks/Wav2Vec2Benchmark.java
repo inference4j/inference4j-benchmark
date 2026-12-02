@@ -19,6 +19,8 @@ package io.github.inference4j.benchmark.benchmarks;
 import io.github.inference4j.audio.Transcription;
 import io.github.inference4j.audio.Wav2Vec2Recognizer;
 import io.github.inference4j.benchmark.*;
+import io.github.inference4j.preprocessing.audio.AudioData;
+import io.github.inference4j.preprocessing.audio.AudioLoader;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -42,20 +44,22 @@ public class Wav2Vec2Benchmark implements Benchmark {
 
     @Override
     public BenchmarkResult run(int warmupRuns, int measuredRuns) {
-        Path audioPath = extractFixture("/fixtures/speech.wav", ".wav");
+        // Decoded 16 kHz mono samples, as on the Python side: WAV decoding stays out of the timed span
+        AudioData audio = AudioLoader.load(extractFixture("/fixtures/speech-16k.wav", ".wav"));
 
         BenchmarkConfig config = new BenchmarkConfig(
                 "inference4j/wav2vec2-base-960h",
                 "Wav2Vec2 Base 960h",
                 "automatic-speech-recognition",
-                "speech.wav (16kHz mono)",
+                "speech-16k.wav, 11 s, decoded 16 kHz mono samples; timed: normalization, inference, CTC greedy decoding; "
+                        + "WAV decoding excluded",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> Wav2Vec2Recognizer.builder().build(),
-                model -> lastResult = model.transcribe(audioPath));
+                () -> Wav2Vec2Recognizer.builder().sessionOptions(Threads.PINNED).build(),
+                model -> lastResult = model.transcribe(audio.samples(), audio.sampleRate()));
     }
 
     @Override

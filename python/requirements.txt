@@ -9,9 +9,11 @@ huggingface-hub>=0.20.0
 sentence-transformers>=3.0.0
 ultralytics>=8.0.0
 timm>=1.0.0
+# charts.py
 matplotlib>=3.8.0
-# COCO subset accuracy (coco191/)
-onnxruntime>=1.20.0
+# onnxruntime runs (benchmarks/*_ort.py) and COCO subset accuracy (coco191/); pinned to the version
+# inference4j uses on the Java side, so both sides run the same runtime
+onnxruntime==1.28.0
 opencv-python>=4.8.0
 numpy>=1.26.0
 pycocotools>=2.0.7

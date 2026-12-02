@@ -4,50 +4,188 @@
   "model_name" : "CLIP ViT-B/32",
   "task_type" : "zero-shot-image-classification",
   "device" : "cpu",
-  "input_description" : "cat.jpg + 3 candidate labels",
-  "load_seconds" : 0.345544,
-  "warmup_runs" : 1,
-  "measured_runs" : 10,
+  "input_description" : "cat.jpg (decoded) + 3 candidate labels; timed: preprocessing, image encoder, text encoder, softmax; JPEG decoding excluded",
+  "load_seconds" : 0.973533,
+  "warmup_runs" : 53,
+  "measured_runs" : 50,
   "runs" : [ {
     "run" : 1,
-    "seconds" : 0.10295
+    "seconds" : 0.036708
   }, {
     "run" : 2,
-    "seconds" : 0.091089
+    "seconds" : 0.034667
   }, {
     "run" : 3,
-    "seconds" : 0.090542
+    "seconds" : 0.036003
   }, {
     "run" : 4,
-    "seconds" : 0.095603
+    "seconds" : 0.033604
   }, {
     "run" : 5,
-    "seconds" : 0.117046
+    "seconds" : 0.03498
   }, {
     "run" : 6,
-    "seconds" : 0.083345
+    "seconds" : 0.037475
   }, {
     "run" : 7,
-    "seconds" : 0.099543
+    "seconds" : 0.035663
   }, {
     "run" : 8,
-    "seconds" : 0.095831
+    "seconds" : 0.036602
   }, {
     "run" : 9,
-    "seconds" : 0.089483
+    "seconds" : 0.036491
   }, {
     "run" : 10,
-    "seconds" : 0.100955
+    "seconds" : 0.034088
+  }, {
+    "run" : 11,
+    "seconds" : 0.035088
+  }, {
+    "run" : 12,
+    "seconds" : 0.033288
+  }, {
+    "run" : 13,
+    "seconds" : 0.033411
+  }, {
+    "run" : 14,
+    "seconds" : 0.032375
+  }, {
+    "run" : 15,
+    "seconds" : 0.033734
+  }, {
+    "run" : 16,
+    "seconds" : 0.033402
+  }, {
+    "run" : 17,
+    "seconds" : 0.033873
+  }, {
+    "run" : 18,
+    "seconds" : 0.033361
+  }, {
+    "run" : 19,
+    "seconds" : 0.033454
+  }, {
+    "run" : 20,
+    "seconds" : 0.033243
+  }, {
+    "run" : 21,
+    "seconds" : 0.033253
+  }, {
+    "run" : 22,
+    "seconds" : 0.034465
+  }, {
+    "run" : 23,
+    "seconds" : 0.032708
+  }, {
+    "run" : 24,
+    "seconds" : 0.032696
+  }, {
+    "run" : 25,
+    "seconds" : 0.032453
+  }, {
+    "run" : 26,
+    "seconds" : 0.034129
+  }, {
+    "run" : 27,
+    "seconds" : 0.033499
+  }, {
+    "run" : 28,
+    "seconds" : 0.0332
+  }, {
+    "run" : 29,
+    "seconds" : 0.032945
+  }, {
+    "run" : 30,
+    "seconds" : 0.031521
+  }, {
+    "run" : 31,
+    "seconds" : 0.033044
+  }, {
+    "run" : 32,
+    "seconds" : 0.033023
+  }, {
+    "run" : 33,
+    "seconds" : 0.032675
+  }, {
+    "run" : 34,
+    "seconds" : 0.034383
+  }, {
+    "run" : 35,
+    "seconds" : 0.037784
+  }, {
+    "run" : 36,
+    "seconds" : 0.036826
+  }, {
+    "run" : 37,
+    "seconds" : 0.035985
+  }, {
+    "run" : 38,
+    "seconds" : 0.033842
+  }, {
+    "run" : 39,
+    "seconds" : 0.035832
+  }, {
+    "run" : 40,
+    "seconds" : 0.033518
+  }, {
+    "run" : 41,
+    "seconds" : 0.033455
+  }, {
+    "run" : 42,
+    "seconds" : 0.033914
+  }, {
+    "run" : 43,
+    "seconds" : 0.032489
+  }, {
+    "run" : 44,
+    "seconds" : 0.033536
+  }, {
+    "run" : 45,
+    "seconds" : 0.034457
+  }, {
+    "run" : 46,
+    "seconds" : 0.033748
+  }, {
+    "run" : 47,
+    "seconds" : 0.033894
+  }, {
+    "run" : 48,
+    "seconds" : 0.034547
+  }, {
+    "run" : 49,
+    "seconds" : 0.033625
+  }, {
+    "run" : 50,
+    "seconds" : 0.033342
   } ],
   "statistics" : {
-    "mean_seconds" : 0.096639,
-    "trimmed_mean_seconds" : 0.09575,
-    "std_seconds" : 0.009315,
-    "min_seconds" : 0.083345,
-    "max_seconds" : 0.117046
+    "mean_seconds" : 0.034126,
+    "trimmed_mean_seconds" : 0.034104,
+    "std_seconds" : 0.001419,
+    "min_seconds" : 0.031521,
+    "max_seconds" : 0.037784,
+    "median_seconds" : 0.03368,
+    "p95_seconds" : 0.036826
   },
   "metadata" : {
-    "java_version" : "17.0.17",
-    "timestamp" : "2026-02-19T16:01:20.038796Z"
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-02T17:27:43.390103Z",
+    "min_warmup_seconds" : 2.0
   }
 }

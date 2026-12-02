@@ -47,13 +47,14 @@ public class ResNetBenchmark implements Benchmark {
                 "inference4j/resnet50-v1-7",
                 "ResNet-50",
                 "image-classification",
-                "cat.jpg (224x224 RGB)",
+                "cat.jpg (decoded), 224x224 NCHW; timed: preprocessing, inference, softmax, top-5; "
+                        + "JPEG decoding excluded",
                 "cpu",
                 warmupRuns,
                 measuredRuns);
 
         return BenchmarkHarness.runBenchmark(config,
-                () -> ResNetClassifier.builder().build(),
+                () -> ResNetClassifier.builder().sessionOptions(Threads.PINNED).build(),
                 model -> lastResult = model.classify(image));
     }
 
