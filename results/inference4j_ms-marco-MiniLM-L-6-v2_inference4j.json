@@ -1,0 +1,53 @@
+{
+  "inference4j_model_id" : "inference4j/ms-marco-MiniLM-L-6-v2",
+  "framework" : "inference4j",
+  "model_name" : "ms-marco-MiniLM-L-6-v2",
+  "task_type" : "cross-encoder-reranking",
+  "device" : "cpu",
+  "input_description" : "query + document pair",
+  "load_seconds" : 0.044034,
+  "warmup_runs" : 1,
+  "measured_runs" : 10,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.00238
+  }, {
+    "run" : 2,
+    "seconds" : 0.00172
+  }, {
+    "run" : 3,
+    "seconds" : 0.001851
+  }, {
+    "run" : 4,
+    "seconds" : 0.001677
+  }, {
+    "run" : 5,
+    "seconds" : 0.003887
+  }, {
+    "run" : 6,
+    "seconds" : 0.001659
+  }, {
+    "run" : 7,
+    "seconds" : 0.002265
+  }, {
+    "run" : 8,
+    "seconds" : 0.001639
+  }, {
+    "run" : 9,
+    "seconds" : 0.00178
+  }, {
+    "run" : 10,
+    "seconds" : 0.001626
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.002048,
+    "trimmed_mean_seconds" : 0.001871,
+    "std_seconds" : 6.99E-4,
+    "min_seconds" : 0.001626,
+    "max_seconds" : 0.003887
+  },
+  "metadata" : {
+    "java_version" : "17.0.17",
+    "timestamp" : "2026-02-19T16:01:24.249808Z"
+  }
+}

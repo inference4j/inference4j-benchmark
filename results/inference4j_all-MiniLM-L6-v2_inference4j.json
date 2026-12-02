@@ -1,0 +1,53 @@
+{
+  "inference4j_model_id" : "inference4j/all-MiniLM-L6-v2",
+  "framework" : "inference4j",
+  "model_name" : "all-MiniLM-L6-v2",
+  "task_type" : "sentence-embeddings",
+  "device" : "cpu",
+  "input_description" : "10-word sentence",
+  "load_seconds" : 0.055366,
+  "warmup_runs" : 1,
+  "measured_runs" : 10,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.001538
+  }, {
+    "run" : 2,
+    "seconds" : 0.001339
+  }, {
+    "run" : 3,
+    "seconds" : 0.001338
+  }, {
+    "run" : 4,
+    "seconds" : 0.00136
+  }, {
+    "run" : 5,
+    "seconds" : 0.001418
+  }, {
+    "run" : 6,
+    "seconds" : 0.001278
+  }, {
+    "run" : 7,
+    "seconds" : 0.00154
+  }, {
+    "run" : 8,
+    "seconds" : 0.001387
+  }, {
+    "run" : 9,
+    "seconds" : 0.002858
+  }, {
+    "run" : 10,
+    "seconds" : 0.001761
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.001582,
+    "trimmed_mean_seconds" : 0.00146,
+    "std_seconds" : 4.7E-4,
+    "min_seconds" : 0.001278,
+    "max_seconds" : 0.002858
+  },
+  "metadata" : {
+    "java_version" : "17.0.17",
+    "timestamp" : "2026-02-19T16:01:24.179630Z"
+  }
+}

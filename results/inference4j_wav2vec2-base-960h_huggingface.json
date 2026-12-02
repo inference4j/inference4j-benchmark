@@ -1,0 +1,68 @@
+{
+  "inference4j_model_id": "inference4j/wav2vec2-base-960h",
+  "framework": "huggingface",
+  "model_name": "facebook/wav2vec2-base-960h",
+  "task_type": "automatic-speech-recognition",
+  "device": "cpu",
+  "input_description": "speech.wav (16kHz mono)",
+  "load_seconds": 0.371802,
+  "warmup_runs": 1,
+  "measured_runs": 10,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.095786
+    },
+    {
+      "run": 2,
+      "seconds": 0.094458
+    },
+    {
+      "run": 3,
+      "seconds": 0.098633
+    },
+    {
+      "run": 4,
+      "seconds": 0.100934
+    },
+    {
+      "run": 5,
+      "seconds": 0.0978
+    },
+    {
+      "run": 6,
+      "seconds": 0.093755
+    },
+    {
+      "run": 7,
+      "seconds": 0.127364
+    },
+    {
+      "run": 8,
+      "seconds": 0.117418
+    },
+    {
+      "run": 9,
+      "seconds": 0.104794
+    },
+    {
+      "run": 10,
+      "seconds": 0.099197
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 0.103014,
+    "trimmed_mean_seconds": 0.101128,
+    "std_seconds": 0.010955,
+    "min_seconds": 0.093755,
+    "max_seconds": 0.127364
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "timestamp": "2026-02-19T15:41:54.975380+00:00",
+    "torch_version": "2.10.0",
+    "transformers_version": "4.45.2",
+    "sentence_transformers_version": "5.2.3",
+    "ultralytics_version": "8.4.14"
+  }
+}

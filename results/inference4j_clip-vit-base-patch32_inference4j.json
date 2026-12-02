@@ -1,0 +1,53 @@
+{
+  "inference4j_model_id" : "inference4j/clip-vit-base-patch32",
+  "framework" : "inference4j",
+  "model_name" : "CLIP ViT-B/32",
+  "task_type" : "zero-shot-image-classification",
+  "device" : "cpu",
+  "input_description" : "cat.jpg + 3 candidate labels",
+  "load_seconds" : 0.345544,
+  "warmup_runs" : 1,
+  "measured_runs" : 10,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.10295
+  }, {
+    "run" : 2,
+    "seconds" : 0.091089
+  }, {
+    "run" : 3,
+    "seconds" : 0.090542
+  }, {
+    "run" : 4,
+    "seconds" : 0.095603
+  }, {
+    "run" : 5,
+    "seconds" : 0.117046
+  }, {
+    "run" : 6,
+    "seconds" : 0.083345
+  }, {
+    "run" : 7,
+    "seconds" : 0.099543
+  }, {
+    "run" : 8,
+    "seconds" : 0.095831
+  }, {
+    "run" : 9,
+    "seconds" : 0.089483
+  }, {
+    "run" : 10,
+    "seconds" : 0.100955
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.096639,
+    "trimmed_mean_seconds" : 0.09575,
+    "std_seconds" : 0.009315,
+    "min_seconds" : 0.083345,
+    "max_seconds" : 0.117046
+  },
+  "metadata" : {
+    "java_version" : "17.0.17",
+    "timestamp" : "2026-02-19T16:01:20.038796Z"
+  }
+}

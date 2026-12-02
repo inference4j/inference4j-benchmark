@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'io.github.inference4j'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'io.github.inference4j.benchmark.BenchmarkRunner'
+    applicationDefaultJvmArgs = [
+        '--enable-native-access=ALL-UNNAMED',
+        '-Xmx4g'
+    ]
+}
+
+// inference4j version: -Pinference4jVersion=X.Y.Z (default in gradle.properties).
+// By default it resolves from mavenLocal first (built from source with
+// `./gradlew publishToMavenLocal -x test` in the inference4j repository), then Maven Central.
+// -PmavenCentralOnly skips mavenLocal, to benchmark a published release.
+repositories {
+    if (!project.hasProperty('mavenCentralOnly')) {
+        mavenLocal()
+    }
+    mavenCentral()
+}
+
+// Test fixtures (images, audio) are shared with the Python harness in ../fixtures.
+tasks.named('processResources') {
+    from('../fixtures') {
+        into 'fixtures'
+    }
+}
+
+tasks.named('run') {
+    workingDir = projectDir
+}
+
+dependencies {
+    implementation "io.github.inference4j:inference4j-core:${inference4jVersion}"
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.3'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.3'
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+}
+
+// Issue #191: one detector preset per JVM, e.g.
+// ./gradlew runDetectors --args="--preset dfine-small --mode both --coco-dir DIR --list ../results/coco191/val2017-subset-500.tsv --dets-dir DIR"
+tasks.register('runDetectors', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.github.inference4j.benchmark.detection.DetectorBenchmarkRunner'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs = ['--enable-native-access=ALL-UNNAMED', '-Xmx4g']
+    workingDir = projectDir
+}

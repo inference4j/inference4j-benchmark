@@ -1,0 +1,53 @@
+{
+  "inference4j_model_id" : "inference4j/silero-vad",
+  "framework" : "inference4j",
+  "model_name" : "Silero VAD",
+  "task_type" : "voice-activity-detection",
+  "device" : "cpu",
+  "input_description" : "speech.wav (16kHz mono)",
+  "load_seconds" : 0.024253,
+  "warmup_runs" : 1,
+  "measured_runs" : 10,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.026198
+  }, {
+    "run" : 2,
+    "seconds" : 0.025893
+  }, {
+    "run" : 3,
+    "seconds" : 0.026233
+  }, {
+    "run" : 4,
+    "seconds" : 0.025651
+  }, {
+    "run" : 5,
+    "seconds" : 0.025939
+  }, {
+    "run" : 6,
+    "seconds" : 0.024126
+  }, {
+    "run" : 7,
+    "seconds" : 0.023729
+  }, {
+    "run" : 8,
+    "seconds" : 0.023764
+  }, {
+    "run" : 9,
+    "seconds" : 0.02365
+  }, {
+    "run" : 10,
+    "seconds" : 0.023597
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.024878,
+    "trimmed_mean_seconds" : 0.024869,
+    "std_seconds" : 0.001184,
+    "min_seconds" : 0.023597,
+    "max_seconds" : 0.026233
+  },
+  "metadata" : {
+    "java_version" : "17.0.17",
+    "timestamp" : "2026-02-19T16:01:24.102858Z"
+  }
+}

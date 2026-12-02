@@ -1,0 +1,328 @@
+{
+  "inference4j_model_id" : "inference4j/yolox-s",
+  "framework" : "inference4j",
+  "model_name" : "YoloXDetector.s()",
+  "task_type" : "object-detection",
+  "device" : "cpu",
+  "input_description" : "COCO val2017 subset, first 10 images cycled (ids 139..1000), 640x640 input, preprocessing and decoding included, JPEG decoding excluded, preset defaults, ORT intra-op 4 / inter-op 1",
+  "load_seconds" : 0.980147,
+  "warmup_runs" : 10,
+  "measured_runs" : 100,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.041465
+  }, {
+    "run" : 2,
+    "seconds" : 0.0399
+  }, {
+    "run" : 3,
+    "seconds" : 0.039401
+  }, {
+    "run" : 4,
+    "seconds" : 0.043029
+  }, {
+    "run" : 5,
+    "seconds" : 0.039641
+  }, {
+    "run" : 6,
+    "seconds" : 0.038464
+  }, {
+    "run" : 7,
+    "seconds" : 0.040054
+  }, {
+    "run" : 8,
+    "seconds" : 0.041369
+  }, {
+    "run" : 9,
+    "seconds" : 0.039662
+  }, {
+    "run" : 10,
+    "seconds" : 0.039984
+  }, {
+    "run" : 11,
+    "seconds" : 0.040253
+  }, {
+    "run" : 12,
+    "seconds" : 0.038908
+  }, {
+    "run" : 13,
+    "seconds" : 0.038618
+  }, {
+    "run" : 14,
+    "seconds" : 0.038513
+  }, {
+    "run" : 15,
+    "seconds" : 0.037952
+  }, {
+    "run" : 16,
+    "seconds" : 0.037448
+  }, {
+    "run" : 17,
+    "seconds" : 0.037973
+  }, {
+    "run" : 18,
+    "seconds" : 0.039992
+  }, {
+    "run" : 19,
+    "seconds" : 0.03898
+  }, {
+    "run" : 20,
+    "seconds" : 0.039656
+  }, {
+    "run" : 21,
+    "seconds" : 0.040209
+  }, {
+    "run" : 22,
+    "seconds" : 0.041264
+  }, {
+    "run" : 23,
+    "seconds" : 0.039094
+  }, {
+    "run" : 24,
+    "seconds" : 0.040924
+  }, {
+    "run" : 25,
+    "seconds" : 0.040447
+  }, {
+    "run" : 26,
+    "seconds" : 0.041065
+  }, {
+    "run" : 27,
+    "seconds" : 0.040367
+  }, {
+    "run" : 28,
+    "seconds" : 0.040665
+  }, {
+    "run" : 29,
+    "seconds" : 0.039505
+  }, {
+    "run" : 30,
+    "seconds" : 0.04101
+  }, {
+    "run" : 31,
+    "seconds" : 0.045431
+  }, {
+    "run" : 32,
+    "seconds" : 0.042245
+  }, {
+    "run" : 33,
+    "seconds" : 0.037753
+  }, {
+    "run" : 34,
+    "seconds" : 0.039941
+  }, {
+    "run" : 35,
+    "seconds" : 0.041307
+  }, {
+    "run" : 36,
+    "seconds" : 0.041092
+  }, {
+    "run" : 37,
+    "seconds" : 0.040171
+  }, {
+    "run" : 38,
+    "seconds" : 0.041157
+  }, {
+    "run" : 39,
+    "seconds" : 0.039335
+  }, {
+    "run" : 40,
+    "seconds" : 0.039708
+  }, {
+    "run" : 41,
+    "seconds" : 0.040059
+  }, {
+    "run" : 42,
+    "seconds" : 0.039481
+  }, {
+    "run" : 43,
+    "seconds" : 0.039463
+  }, {
+    "run" : 44,
+    "seconds" : 0.040195
+  }, {
+    "run" : 45,
+    "seconds" : 0.039513
+  }, {
+    "run" : 46,
+    "seconds" : 0.040169
+  }, {
+    "run" : 47,
+    "seconds" : 0.039124
+  }, {
+    "run" : 48,
+    "seconds" : 0.040694
+  }, {
+    "run" : 49,
+    "seconds" : 0.039428
+  }, {
+    "run" : 50,
+    "seconds" : 0.04004
+  }, {
+    "run" : 51,
+    "seconds" : 0.039648
+  }, {
+    "run" : 52,
+    "seconds" : 0.039149
+  }, {
+    "run" : 53,
+    "seconds" : 0.039762
+  }, {
+    "run" : 54,
+    "seconds" : 0.04047
+  }, {
+    "run" : 55,
+    "seconds" : 0.038493
+  }, {
+    "run" : 56,
+    "seconds" : 0.037666
+  }, {
+    "run" : 57,
+    "seconds" : 0.037485
+  }, {
+    "run" : 58,
+    "seconds" : 0.039024
+  }, {
+    "run" : 59,
+    "seconds" : 0.038609
+  }, {
+    "run" : 60,
+    "seconds" : 0.038249
+  }, {
+    "run" : 61,
+    "seconds" : 0.039765
+  }, {
+    "run" : 62,
+    "seconds" : 0.038564
+  }, {
+    "run" : 63,
+    "seconds" : 0.03886
+  }, {
+    "run" : 64,
+    "seconds" : 0.040049
+  }, {
+    "run" : 65,
+    "seconds" : 0.039585
+  }, {
+    "run" : 66,
+    "seconds" : 0.038668
+  }, {
+    "run" : 67,
+    "seconds" : 0.039783
+  }, {
+    "run" : 68,
+    "seconds" : 0.056669
+  }, {
+    "run" : 69,
+    "seconds" : 0.04866
+  }, {
+    "run" : 70,
+    "seconds" : 0.038009
+  }, {
+    "run" : 71,
+    "seconds" : 0.040258
+  }, {
+    "run" : 72,
+    "seconds" : 0.039325
+  }, {
+    "run" : 73,
+    "seconds" : 0.038826
+  }, {
+    "run" : 74,
+    "seconds" : 0.041275
+  }, {
+    "run" : 75,
+    "seconds" : 0.039732
+  }, {
+    "run" : 76,
+    "seconds" : 0.039366
+  }, {
+    "run" : 77,
+    "seconds" : 0.039511
+  }, {
+    "run" : 78,
+    "seconds" : 0.041379
+  }, {
+    "run" : 79,
+    "seconds" : 0.037914
+  }, {
+    "run" : 80,
+    "seconds" : 0.040132
+  }, {
+    "run" : 81,
+    "seconds" : 0.041016
+  }, {
+    "run" : 82,
+    "seconds" : 0.03932
+  }, {
+    "run" : 83,
+    "seconds" : 0.038721
+  }, {
+    "run" : 84,
+    "seconds" : 0.040188
+  }, {
+    "run" : 85,
+    "seconds" : 0.041507
+  }, {
+    "run" : 86,
+    "seconds" : 0.038295
+  }, {
+    "run" : 87,
+    "seconds" : 0.037924
+  }, {
+    "run" : 88,
+    "seconds" : 0.038921
+  }, {
+    "run" : 89,
+    "seconds" : 0.038478
+  }, {
+    "run" : 90,
+    "seconds" : 0.039207
+  }, {
+    "run" : 91,
+    "seconds" : 0.040236
+  }, {
+    "run" : 92,
+    "seconds" : 0.039955
+  }, {
+    "run" : 93,
+    "seconds" : 0.038495
+  }, {
+    "run" : 94,
+    "seconds" : 0.043265
+  }, {
+    "run" : 95,
+    "seconds" : 0.03885
+  }, {
+    "run" : 96,
+    "seconds" : 0.044282
+  }, {
+    "run" : 97,
+    "seconds" : 0.040617
+  }, {
+    "run" : 98,
+    "seconds" : 0.044939
+  }, {
+    "run" : 99,
+    "seconds" : 0.039986
+  }, {
+    "run" : 100,
+    "seconds" : 0.040012
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.040112,
+    "trimmed_mean_seconds" : 0.03997,
+    "std_seconds" : 0.002373,
+    "min_seconds" : 0.037448,
+    "max_seconds" : 0.056669,
+    "median_seconds" : 0.039747,
+    "p95_seconds" : 0.043265
+  },
+  "metadata" : {
+    "java_version" : "25.0.1",
+    "os" : "Mac OS X 26.2 aarch64",
+    "available_processors" : 14,
+    "onnxruntime_jar_version" : "1.28.0",
+    "timestamp" : "2026-12-02T16:46:23.734735Z"
+  }
+}
