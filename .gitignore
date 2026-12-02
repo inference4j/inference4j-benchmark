@@ -1,0 +1,28 @@
+# Gradle / Java
+build/
+.gradle/
+*.class
+
+# IDEs and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Model weights and downloaded data (fetched at run time)
+*.pt
+*.onnx
+*.onnx.data
+data/
+coco/
+val2017/
+instances_val2017.json
+dets/
+
+# Note: results/ is tracked on purpose.
