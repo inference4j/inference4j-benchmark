@@ -1,0 +1,245 @@
+{
+  "inference4j_model_id": "inference4j/flan-t5-small",
+  "framework": "python-onnxruntime",
+  "model_name": "flan-t5-small",
+  "task_type": "summarization",
+  "device": "cpu",
+  "input_description": "4-sentence paragraph (51 words) with the \"summarize: \" prefix; timed: tokenization, encoder, greedy decoding with KV cache until EOS, detokenization",
+  "load_seconds": 0.280864,
+  "warmup_runs": 59,
+  "measured_runs": 50,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.029897
+    },
+    {
+      "run": 2,
+      "seconds": 0.028818
+    },
+    {
+      "run": 3,
+      "seconds": 0.030068
+    },
+    {
+      "run": 4,
+      "seconds": 0.029225
+    },
+    {
+      "run": 5,
+      "seconds": 0.028131
+    },
+    {
+      "run": 6,
+      "seconds": 0.028596
+    },
+    {
+      "run": 7,
+      "seconds": 0.02883
+    },
+    {
+      "run": 8,
+      "seconds": 0.02858
+    },
+    {
+      "run": 9,
+      "seconds": 0.028411
+    },
+    {
+      "run": 10,
+      "seconds": 0.028963
+    },
+    {
+      "run": 11,
+      "seconds": 0.029172
+    },
+    {
+      "run": 12,
+      "seconds": 0.028722
+    },
+    {
+      "run": 13,
+      "seconds": 0.028457
+    },
+    {
+      "run": 14,
+      "seconds": 0.0291
+    },
+    {
+      "run": 15,
+      "seconds": 0.028901
+    },
+    {
+      "run": 16,
+      "seconds": 0.02818
+    },
+    {
+      "run": 17,
+      "seconds": 0.027949
+    },
+    {
+      "run": 18,
+      "seconds": 0.029399
+    },
+    {
+      "run": 19,
+      "seconds": 0.027882
+    },
+    {
+      "run": 20,
+      "seconds": 0.027664
+    },
+    {
+      "run": 21,
+      "seconds": 0.027182
+    },
+    {
+      "run": 22,
+      "seconds": 0.027048
+    },
+    {
+      "run": 23,
+      "seconds": 0.028081
+    },
+    {
+      "run": 24,
+      "seconds": 0.027361
+    },
+    {
+      "run": 25,
+      "seconds": 0.027676
+    },
+    {
+      "run": 26,
+      "seconds": 0.028039
+    },
+    {
+      "run": 27,
+      "seconds": 0.028891
+    },
+    {
+      "run": 28,
+      "seconds": 0.027955
+    },
+    {
+      "run": 29,
+      "seconds": 0.028259
+    },
+    {
+      "run": 30,
+      "seconds": 0.028251
+    },
+    {
+      "run": 31,
+      "seconds": 0.02852
+    },
+    {
+      "run": 32,
+      "seconds": 0.028012
+    },
+    {
+      "run": 33,
+      "seconds": 0.028068
+    },
+    {
+      "run": 34,
+      "seconds": 0.0282
+    },
+    {
+      "run": 35,
+      "seconds": 0.028369
+    },
+    {
+      "run": 36,
+      "seconds": 0.028061
+    },
+    {
+      "run": 37,
+      "seconds": 0.028129
+    },
+    {
+      "run": 38,
+      "seconds": 0.028814
+    },
+    {
+      "run": 39,
+      "seconds": 0.028604
+    },
+    {
+      "run": 40,
+      "seconds": 0.028627
+    },
+    {
+      "run": 41,
+      "seconds": 0.027854
+    },
+    {
+      "run": 42,
+      "seconds": 0.027846
+    },
+    {
+      "run": 43,
+      "seconds": 0.028418
+    },
+    {
+      "run": 44,
+      "seconds": 0.027902
+    },
+    {
+      "run": 45,
+      "seconds": 0.028412
+    },
+    {
+      "run": 46,
+      "seconds": 0.0285
+    },
+    {
+      "run": 47,
+      "seconds": 0.028015
+    },
+    {
+      "run": 48,
+      "seconds": 0.027827
+    },
+    {
+      "run": 49,
+      "seconds": 0.028128
+    },
+    {
+      "run": 50,
+      "seconds": 0.028777
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 0.028375,
+    "trimmed_mean_seconds": 0.028368,
+    "std_seconds": 0.000605,
+    "min_seconds": 0.027048,
+    "max_seconds": 0.030068,
+    "median_seconds": 0.028314,
+    "p95_seconds": 0.029399
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "onnxruntime_version": "1.28.0",
+    "tokenizers_version": "0.20.3",
+    "numpy_version": "2.4.2",
+    "ort_intra_op_threads": 4,
+    "ort_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-03T00:23:18.361959+00:00",
+    "min_warmup_seconds": 2.0
+  },
+  "output_metrics": {
+    "generated_tokens": 16,
+    "prompt_tokens": 61,
+    "output_text": "The city council approved a plan to build three new bike lanes downtown."
+  }
+}

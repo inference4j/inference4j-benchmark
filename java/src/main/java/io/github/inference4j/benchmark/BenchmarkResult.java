@@ -16,9 +16,12 @@
 
 package io.github.inference4j.benchmark;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import java.util.List;
 import java.util.Map;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class BenchmarkResult {
 
     private String inference4jModelId;
@@ -33,6 +36,8 @@ public class BenchmarkResult {
     private List<RunResult> runs;
     private Statistics statistics;
     private Map<String, Object> metadata;
+    private String variant;
+    private Map<String, Object> outputMetrics;
 
     public BenchmarkResult() {
     }
@@ -52,6 +57,7 @@ public class BenchmarkResult {
         this.runs = runs;
         this.statistics = statistics;
         this.metadata = metadata;
+        this.variant = config.variant();
     }
 
     public String getInference4jModelId() { return inference4jModelId; }
@@ -89,4 +95,12 @@ public class BenchmarkResult {
 
     public Map<String, Object> getMetadata() { return metadata; }
     public void setMetadata(Map<String, Object> metadata) { this.metadata = metadata; }
+
+    /** A second input for the same model, part of the file name; {@code null} when there is only one. */
+    public String getVariant() { return variant; }
+    public void setVariant(String variant) { this.variant = variant; }
+
+    /** What one call produced (generated tokens, audio seconds), for throughput and real-time factor. */
+    public Map<String, Object> getOutputMetrics() { return outputMetrics; }
+    public void setOutputMetrics(Map<String, Object> outputMetrics) { this.outputMetrics = outputMetrics; }
 }

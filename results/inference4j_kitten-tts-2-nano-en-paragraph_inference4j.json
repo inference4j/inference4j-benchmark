@@ -1,0 +1,196 @@
+{
+  "inference4j_model_id" : "inference4j/kitten-tts-2-nano-en",
+  "framework" : "inference4j",
+  "model_name" : "Kitten TTS 2 nano (English)",
+  "task_type" : "text-to-speech",
+  "device" : "cpu",
+  "input_description" : "paragraph, 51 words, default voice and speed; timed: text normalization, phonemization (EnglishPhonemizer), chunking, inference per chunk, trimming and joining the audio",
+  "load_seconds" : 1.537677,
+  "warmup_runs" : 5,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.453233
+  }, {
+    "run" : 2,
+    "seconds" : 0.451097
+  }, {
+    "run" : 3,
+    "seconds" : 0.455033
+  }, {
+    "run" : 4,
+    "seconds" : 0.451367
+  }, {
+    "run" : 5,
+    "seconds" : 0.456636
+  }, {
+    "run" : 6,
+    "seconds" : 0.454714
+  }, {
+    "run" : 7,
+    "seconds" : 0.451099
+  }, {
+    "run" : 8,
+    "seconds" : 0.453855
+  }, {
+    "run" : 9,
+    "seconds" : 0.452593
+  }, {
+    "run" : 10,
+    "seconds" : 0.451211
+  }, {
+    "run" : 11,
+    "seconds" : 0.454496
+  }, {
+    "run" : 12,
+    "seconds" : 0.457763
+  }, {
+    "run" : 13,
+    "seconds" : 0.454514
+  }, {
+    "run" : 14,
+    "seconds" : 0.456242
+  }, {
+    "run" : 15,
+    "seconds" : 0.457133
+  }, {
+    "run" : 16,
+    "seconds" : 0.463956
+  }, {
+    "run" : 17,
+    "seconds" : 0.453461
+  }, {
+    "run" : 18,
+    "seconds" : 0.446508
+  }, {
+    "run" : 19,
+    "seconds" : 0.460692
+  }, {
+    "run" : 20,
+    "seconds" : 0.457923
+  }, {
+    "run" : 21,
+    "seconds" : 0.447628
+  }, {
+    "run" : 22,
+    "seconds" : 0.450558
+  }, {
+    "run" : 23,
+    "seconds" : 0.445939
+  }, {
+    "run" : 24,
+    "seconds" : 0.445455
+  }, {
+    "run" : 25,
+    "seconds" : 0.454114
+  }, {
+    "run" : 26,
+    "seconds" : 0.45475
+  }, {
+    "run" : 27,
+    "seconds" : 0.457054
+  }, {
+    "run" : 28,
+    "seconds" : 0.453563
+  }, {
+    "run" : 29,
+    "seconds" : 0.454387
+  }, {
+    "run" : 30,
+    "seconds" : 0.454506
+  }, {
+    "run" : 31,
+    "seconds" : 0.445279
+  }, {
+    "run" : 32,
+    "seconds" : 0.451441
+  }, {
+    "run" : 33,
+    "seconds" : 0.455111
+  }, {
+    "run" : 34,
+    "seconds" : 0.448062
+  }, {
+    "run" : 35,
+    "seconds" : 0.449725
+  }, {
+    "run" : 36,
+    "seconds" : 0.454956
+  }, {
+    "run" : 37,
+    "seconds" : 0.454915
+  }, {
+    "run" : 38,
+    "seconds" : 0.457242
+  }, {
+    "run" : 39,
+    "seconds" : 0.449936
+  }, {
+    "run" : 40,
+    "seconds" : 0.461871
+  }, {
+    "run" : 41,
+    "seconds" : 0.45506
+  }, {
+    "run" : 42,
+    "seconds" : 0.454209
+  }, {
+    "run" : 43,
+    "seconds" : 0.450459
+  }, {
+    "run" : 44,
+    "seconds" : 0.449123
+  }, {
+    "run" : 45,
+    "seconds" : 0.450873
+  }, {
+    "run" : 46,
+    "seconds" : 0.456571
+  }, {
+    "run" : 47,
+    "seconds" : 0.449794
+  }, {
+    "run" : 48,
+    "seconds" : 0.442211
+  }, {
+    "run" : 49,
+    "seconds" : 0.451983
+  }, {
+    "run" : 50,
+    "seconds" : 0.447773
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.452961,
+    "trimmed_mean_seconds" : 0.452956,
+    "std_seconds" : 0.004325,
+    "min_seconds" : 0.442211,
+    "max_seconds" : 0.463956,
+    "median_seconds" : 0.453709,
+    "p95_seconds" : 0.460692
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:26:30.712304Z",
+    "min_warmup_seconds" : 2.0
+  },
+  "variant" : "paragraph",
+  "output_metrics" : {
+    "audio_seconds" : 16.575,
+    "sample_rate" : 24000
+  }
+}

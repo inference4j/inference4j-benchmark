@@ -1,0 +1,240 @@
+{
+  "inference4j_model_id": "inference4j/rtmo-s-coco",
+  "framework": "rtmlib",
+  "model_name": "RTMO-s",
+  "task_type": "pose-estimation",
+  "device": "cpu",
+  "input_description": "skier.jpg 640x425 (decoded); timed: rtmlib RTMO call (letterbox, inference, NMS, keypoint scaling) on the inference4j ONNX file; JPEG decoding excluded",
+  "load_seconds": 0.077977,
+  "warmup_runs": 57,
+  "measured_runs": 50,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.03251
+    },
+    {
+      "run": 2,
+      "seconds": 0.033729
+    },
+    {
+      "run": 3,
+      "seconds": 0.039609
+    },
+    {
+      "run": 4,
+      "seconds": 0.040138
+    },
+    {
+      "run": 5,
+      "seconds": 0.035276
+    },
+    {
+      "run": 6,
+      "seconds": 0.032608
+    },
+    {
+      "run": 7,
+      "seconds": 0.032863
+    },
+    {
+      "run": 8,
+      "seconds": 0.032776
+    },
+    {
+      "run": 9,
+      "seconds": 0.033992
+    },
+    {
+      "run": 10,
+      "seconds": 0.039405
+    },
+    {
+      "run": 11,
+      "seconds": 0.03886
+    },
+    {
+      "run": 12,
+      "seconds": 0.03949
+    },
+    {
+      "run": 13,
+      "seconds": 0.035243
+    },
+    {
+      "run": 14,
+      "seconds": 0.032508
+    },
+    {
+      "run": 15,
+      "seconds": 0.042297
+    },
+    {
+      "run": 16,
+      "seconds": 0.040364
+    },
+    {
+      "run": 17,
+      "seconds": 0.03477
+    },
+    {
+      "run": 18,
+      "seconds": 0.034327
+    },
+    {
+      "run": 19,
+      "seconds": 0.039046
+    },
+    {
+      "run": 20,
+      "seconds": 0.040434
+    },
+    {
+      "run": 21,
+      "seconds": 0.039073
+    },
+    {
+      "run": 22,
+      "seconds": 0.04239
+    },
+    {
+      "run": 23,
+      "seconds": 0.039007
+    },
+    {
+      "run": 24,
+      "seconds": 0.034723
+    },
+    {
+      "run": 25,
+      "seconds": 0.032541
+    },
+    {
+      "run": 26,
+      "seconds": 0.03277
+    },
+    {
+      "run": 27,
+      "seconds": 0.032411
+    },
+    {
+      "run": 28,
+      "seconds": 0.033469
+    },
+    {
+      "run": 29,
+      "seconds": 0.038901
+    },
+    {
+      "run": 30,
+      "seconds": 0.040184
+    },
+    {
+      "run": 31,
+      "seconds": 0.036363
+    },
+    {
+      "run": 32,
+      "seconds": 0.033484
+    },
+    {
+      "run": 33,
+      "seconds": 0.033216
+    },
+    {
+      "run": 34,
+      "seconds": 0.032424
+    },
+    {
+      "run": 35,
+      "seconds": 0.033634
+    },
+    {
+      "run": 36,
+      "seconds": 0.032636
+    },
+    {
+      "run": 37,
+      "seconds": 0.03439
+    },
+    {
+      "run": 38,
+      "seconds": 0.039892
+    },
+    {
+      "run": 39,
+      "seconds": 0.033557
+    },
+    {
+      "run": 40,
+      "seconds": 0.033103
+    },
+    {
+      "run": 41,
+      "seconds": 0.032728
+    },
+    {
+      "run": 42,
+      "seconds": 0.032695
+    },
+    {
+      "run": 43,
+      "seconds": 0.033379
+    },
+    {
+      "run": 44,
+      "seconds": 0.039394
+    },
+    {
+      "run": 45,
+      "seconds": 0.039365
+    },
+    {
+      "run": 46,
+      "seconds": 0.035024
+    },
+    {
+      "run": 47,
+      "seconds": 0.032329
+    },
+    {
+      "run": 48,
+      "seconds": 0.033609
+    },
+    {
+      "run": 49,
+      "seconds": 0.037981
+    },
+    {
+      "run": 50,
+      "seconds": 0.033561
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 0.03577,
+    "trimmed_mean_seconds": 0.035703,
+    "std_seconds": 0.003206,
+    "min_seconds": 0.032329,
+    "max_seconds": 0.04239,
+    "median_seconds": 0.034358,
+    "p95_seconds": 0.040434
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "onnxruntime_version": "1.28.0",
+    "numpy_version": "2.5.5",
+    "opencv_version": "4.13.0",
+    "ort_intra_op_threads": 4,
+    "ort_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-03T00:19:59.995448+00:00",
+    "min_warmup_seconds": 2.0
+  }
+}

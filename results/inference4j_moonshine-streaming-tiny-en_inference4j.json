@@ -1,0 +1,195 @@
+{
+  "inference4j_model_id" : "inference4j/moonshine-streaming-tiny-en",
+  "framework" : "inference4j",
+  "model_name" : "Moonshine streaming tiny",
+  "task_type" : "automatic-speech-recognition",
+  "device" : "cpu",
+  "input_description" : "speech-16k.wav, 11 s, decoded 16 kHz mono samples; timed: frontend, encoder, adapter, cross-attention KV, greedy decoding loop, detokenization; WAV decoding excluded",
+  "load_seconds" : 0.869598,
+  "warmup_runs" : 18,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.111448
+  }, {
+    "run" : 2,
+    "seconds" : 0.109248
+  }, {
+    "run" : 3,
+    "seconds" : 0.110385
+  }, {
+    "run" : 4,
+    "seconds" : 0.111858
+  }, {
+    "run" : 5,
+    "seconds" : 0.111485
+  }, {
+    "run" : 6,
+    "seconds" : 0.109598
+  }, {
+    "run" : 7,
+    "seconds" : 0.113708
+  }, {
+    "run" : 8,
+    "seconds" : 0.109446
+  }, {
+    "run" : 9,
+    "seconds" : 0.111342
+  }, {
+    "run" : 10,
+    "seconds" : 0.116019
+  }, {
+    "run" : 11,
+    "seconds" : 0.10912
+  }, {
+    "run" : 12,
+    "seconds" : 0.113017
+  }, {
+    "run" : 13,
+    "seconds" : 0.109909
+  }, {
+    "run" : 14,
+    "seconds" : 0.112814
+  }, {
+    "run" : 15,
+    "seconds" : 0.112129
+  }, {
+    "run" : 16,
+    "seconds" : 0.112795
+  }, {
+    "run" : 17,
+    "seconds" : 0.109801
+  }, {
+    "run" : 18,
+    "seconds" : 0.111714
+  }, {
+    "run" : 19,
+    "seconds" : 0.10964
+  }, {
+    "run" : 20,
+    "seconds" : 0.111821
+  }, {
+    "run" : 21,
+    "seconds" : 0.113388
+  }, {
+    "run" : 22,
+    "seconds" : 0.112756
+  }, {
+    "run" : 23,
+    "seconds" : 0.113296
+  }, {
+    "run" : 24,
+    "seconds" : 0.109886
+  }, {
+    "run" : 25,
+    "seconds" : 0.114273
+  }, {
+    "run" : 26,
+    "seconds" : 0.132805
+  }, {
+    "run" : 27,
+    "seconds" : 0.114124
+  }, {
+    "run" : 28,
+    "seconds" : 0.113858
+  }, {
+    "run" : 29,
+    "seconds" : 0.112467
+  }, {
+    "run" : 30,
+    "seconds" : 0.110112
+  }, {
+    "run" : 31,
+    "seconds" : 0.123187
+  }, {
+    "run" : 32,
+    "seconds" : 0.117504
+  }, {
+    "run" : 33,
+    "seconds" : 0.114515
+  }, {
+    "run" : 34,
+    "seconds" : 0.109239
+  }, {
+    "run" : 35,
+    "seconds" : 0.111624
+  }, {
+    "run" : 36,
+    "seconds" : 0.112439
+  }, {
+    "run" : 37,
+    "seconds" : 0.110263
+  }, {
+    "run" : 38,
+    "seconds" : 0.112507
+  }, {
+    "run" : 39,
+    "seconds" : 0.115683
+  }, {
+    "run" : 40,
+    "seconds" : 0.111162
+  }, {
+    "run" : 41,
+    "seconds" : 0.117985
+  }, {
+    "run" : 42,
+    "seconds" : 0.109867
+  }, {
+    "run" : 43,
+    "seconds" : 0.11249
+  }, {
+    "run" : 44,
+    "seconds" : 0.112865
+  }, {
+    "run" : 45,
+    "seconds" : 0.109001
+  }, {
+    "run" : 46,
+    "seconds" : 0.111841
+  }, {
+    "run" : 47,
+    "seconds" : 0.112753
+  }, {
+    "run" : 48,
+    "seconds" : 0.113537
+  }, {
+    "run" : 49,
+    "seconds" : 0.111756
+  }, {
+    "run" : 50,
+    "seconds" : 0.109442
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.112678,
+    "trimmed_mean_seconds" : 0.112336,
+    "std_seconds" : 0.003914,
+    "min_seconds" : 0.109001,
+    "max_seconds" : 0.132805,
+    "median_seconds" : 0.111994,
+    "p95_seconds" : 0.117985
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:24:11.217059Z",
+    "min_warmup_seconds" : 2.0
+  },
+  "output_metrics" : {
+    "output_text" : "And so, my fellow America, ask not what your country can do for you, as what you can do for your country.",
+    "audio_seconds" : 11.0
+  }
+}

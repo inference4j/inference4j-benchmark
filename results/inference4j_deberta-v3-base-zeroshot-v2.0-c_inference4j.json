@@ -1,0 +1,191 @@
+{
+  "inference4j_model_id" : "inference4j/deberta-v3-base-zeroshot-v2.0-c",
+  "framework" : "inference4j",
+  "model_name" : "DeBERTa-v3-base zero-shot v2.0-c",
+  "task_type" : "zero-shot-classification",
+  "device" : "cpu",
+  "input_description" : "13-word sentence + 3 candidate labels, template \"This text is about {}.\", single-label; timed: tokenization of 3 text/hypothesis pairs, inference, softmax over the entailment logits",
+  "load_seconds" : 1.382417,
+  "warmup_runs" : 103,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.0189
+  }, {
+    "run" : 2,
+    "seconds" : 0.01928
+  }, {
+    "run" : 3,
+    "seconds" : 0.019029
+  }, {
+    "run" : 4,
+    "seconds" : 0.018932
+  }, {
+    "run" : 5,
+    "seconds" : 0.019154
+  }, {
+    "run" : 6,
+    "seconds" : 0.019105
+  }, {
+    "run" : 7,
+    "seconds" : 0.020151
+  }, {
+    "run" : 8,
+    "seconds" : 0.01862
+  }, {
+    "run" : 9,
+    "seconds" : 0.018401
+  }, {
+    "run" : 10,
+    "seconds" : 0.018695
+  }, {
+    "run" : 11,
+    "seconds" : 0.018334
+  }, {
+    "run" : 12,
+    "seconds" : 0.034214
+  }, {
+    "run" : 13,
+    "seconds" : 0.021692
+  }, {
+    "run" : 14,
+    "seconds" : 0.018715
+  }, {
+    "run" : 15,
+    "seconds" : 0.018899
+  }, {
+    "run" : 16,
+    "seconds" : 0.018752
+  }, {
+    "run" : 17,
+    "seconds" : 0.019034
+  }, {
+    "run" : 18,
+    "seconds" : 0.020062
+  }, {
+    "run" : 19,
+    "seconds" : 0.018962
+  }, {
+    "run" : 20,
+    "seconds" : 0.019488
+  }, {
+    "run" : 21,
+    "seconds" : 0.019571
+  }, {
+    "run" : 22,
+    "seconds" : 0.019203
+  }, {
+    "run" : 23,
+    "seconds" : 0.020296
+  }, {
+    "run" : 24,
+    "seconds" : 0.018928
+  }, {
+    "run" : 25,
+    "seconds" : 0.019579
+  }, {
+    "run" : 26,
+    "seconds" : 0.019135
+  }, {
+    "run" : 27,
+    "seconds" : 0.019693
+  }, {
+    "run" : 28,
+    "seconds" : 0.019184
+  }, {
+    "run" : 29,
+    "seconds" : 0.018991
+  }, {
+    "run" : 30,
+    "seconds" : 0.018691
+  }, {
+    "run" : 31,
+    "seconds" : 0.01887
+  }, {
+    "run" : 32,
+    "seconds" : 0.01838
+  }, {
+    "run" : 33,
+    "seconds" : 0.019468
+  }, {
+    "run" : 34,
+    "seconds" : 0.019366
+  }, {
+    "run" : 35,
+    "seconds" : 0.01846
+  }, {
+    "run" : 36,
+    "seconds" : 0.018944
+  }, {
+    "run" : 37,
+    "seconds" : 0.019018
+  }, {
+    "run" : 38,
+    "seconds" : 0.018254
+  }, {
+    "run" : 39,
+    "seconds" : 0.018457
+  }, {
+    "run" : 40,
+    "seconds" : 0.018823
+  }, {
+    "run" : 41,
+    "seconds" : 0.019246
+  }, {
+    "run" : 42,
+    "seconds" : 0.019139
+  }, {
+    "run" : 43,
+    "seconds" : 0.019018
+  }, {
+    "run" : 44,
+    "seconds" : 0.018918
+  }, {
+    "run" : 45,
+    "seconds" : 0.018833
+  }, {
+    "run" : 46,
+    "seconds" : 0.018823
+  }, {
+    "run" : 47,
+    "seconds" : 0.018977
+  }, {
+    "run" : 48,
+    "seconds" : 0.018868
+  }, {
+    "run" : 49,
+    "seconds" : 0.018885
+  }, {
+    "run" : 50,
+    "seconds" : 0.018725
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.019383,
+    "trimmed_mean_seconds" : 0.019098,
+    "std_seconds" : 0.002216,
+    "min_seconds" : 0.018254,
+    "max_seconds" : 0.034214,
+    "median_seconds" : 0.01897,
+    "p95_seconds" : 0.020296
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:21:35.720389Z",
+    "min_warmup_seconds" : 2.0
+  }
+}

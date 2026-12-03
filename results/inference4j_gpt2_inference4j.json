@@ -1,0 +1,196 @@
+{
+  "inference4j_model_id" : "inference4j/gpt2",
+  "framework" : "inference4j",
+  "model_name" : "GPT-2 (124M)",
+  "task_type" : "text-generation",
+  "device" : "cpu",
+  "input_description" : "6-token prompt, greedy, 32 new tokens; timed: tokenization, prefill, decoding loop with KV cache, detokenization",
+  "load_seconds" : 1.155687,
+  "warmup_runs" : 13,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.153048
+  }, {
+    "run" : 2,
+    "seconds" : 0.151247
+  }, {
+    "run" : 3,
+    "seconds" : 0.151044
+  }, {
+    "run" : 4,
+    "seconds" : 0.150996
+  }, {
+    "run" : 5,
+    "seconds" : 0.153815
+  }, {
+    "run" : 6,
+    "seconds" : 0.150099
+  }, {
+    "run" : 7,
+    "seconds" : 0.152977
+  }, {
+    "run" : 8,
+    "seconds" : 0.151237
+  }, {
+    "run" : 9,
+    "seconds" : 0.151083
+  }, {
+    "run" : 10,
+    "seconds" : 0.15192
+  }, {
+    "run" : 11,
+    "seconds" : 0.151991
+  }, {
+    "run" : 12,
+    "seconds" : 0.151605
+  }, {
+    "run" : 13,
+    "seconds" : 0.162578
+  }, {
+    "run" : 14,
+    "seconds" : 0.149968
+  }, {
+    "run" : 15,
+    "seconds" : 0.154572
+  }, {
+    "run" : 16,
+    "seconds" : 0.151468
+  }, {
+    "run" : 17,
+    "seconds" : 0.159232
+  }, {
+    "run" : 18,
+    "seconds" : 0.153558
+  }, {
+    "run" : 19,
+    "seconds" : 0.154617
+  }, {
+    "run" : 20,
+    "seconds" : 0.153392
+  }, {
+    "run" : 21,
+    "seconds" : 0.150081
+  }, {
+    "run" : 22,
+    "seconds" : 0.152179
+  }, {
+    "run" : 23,
+    "seconds" : 0.150762
+  }, {
+    "run" : 24,
+    "seconds" : 0.152631
+  }, {
+    "run" : 25,
+    "seconds" : 0.15305
+  }, {
+    "run" : 26,
+    "seconds" : 0.150615
+  }, {
+    "run" : 27,
+    "seconds" : 0.168481
+  }, {
+    "run" : 28,
+    "seconds" : 0.209976
+  }, {
+    "run" : 29,
+    "seconds" : 0.15871
+  }, {
+    "run" : 30,
+    "seconds" : 0.168454
+  }, {
+    "run" : 31,
+    "seconds" : 0.156808
+  }, {
+    "run" : 32,
+    "seconds" : 0.150959
+  }, {
+    "run" : 33,
+    "seconds" : 0.149924
+  }, {
+    "run" : 34,
+    "seconds" : 0.152089
+  }, {
+    "run" : 35,
+    "seconds" : 0.150989
+  }, {
+    "run" : 36,
+    "seconds" : 0.151291
+  }, {
+    "run" : 37,
+    "seconds" : 0.152985
+  }, {
+    "run" : 38,
+    "seconds" : 0.150807
+  }, {
+    "run" : 39,
+    "seconds" : 0.151852
+  }, {
+    "run" : 40,
+    "seconds" : 0.150811
+  }, {
+    "run" : 41,
+    "seconds" : 0.15247
+  }, {
+    "run" : 42,
+    "seconds" : 0.150412
+  }, {
+    "run" : 43,
+    "seconds" : 0.151417
+  }, {
+    "run" : 44,
+    "seconds" : 0.153265
+  }, {
+    "run" : 45,
+    "seconds" : 0.152348
+  }, {
+    "run" : 46,
+    "seconds" : 0.15261
+  }, {
+    "run" : 47,
+    "seconds" : 0.150006
+  }, {
+    "run" : 48,
+    "seconds" : 0.151446
+  }, {
+    "run" : 49,
+    "seconds" : 0.151712
+  }, {
+    "run" : 50,
+    "seconds" : 0.149314
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.154178,
+    "trimmed_mean_seconds" : 0.153117,
+    "std_seconds" : 0.009001,
+    "min_seconds" : 0.149314,
+    "max_seconds" : 0.209976,
+    "median_seconds" : 0.151886,
+    "p95_seconds" : 0.168454
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:23:37.115460Z",
+    "min_warmup_seconds" : 2.0
+  },
+  "output_metrics" : {
+    "generated_tokens" : 32,
+    "prompt_tokens" : 6,
+    "output_text" : " is a story of the printing press's rise and fall. The printing press was first established in 1848 by the British government as a means of producing paper."
+  }
+}

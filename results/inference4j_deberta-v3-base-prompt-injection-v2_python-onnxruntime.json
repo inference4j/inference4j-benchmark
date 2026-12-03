@@ -1,0 +1,240 @@
+{
+  "inference4j_model_id": "inference4j/deberta-v3-base-prompt-injection-v2",
+  "framework": "python-onnxruntime",
+  "model_name": "DeBERTa-v3-base prompt injection v2",
+  "task_type": "prompt-injection-detection",
+  "device": "cpu",
+  "input_description": "9-word prompt; timed: tokenization, inference, softmax",
+  "load_seconds": 0.397313,
+  "warmup_runs": 309,
+  "measured_runs": 50,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.006197
+    },
+    {
+      "run": 2,
+      "seconds": 0.006615
+    },
+    {
+      "run": 3,
+      "seconds": 0.006383
+    },
+    {
+      "run": 4,
+      "seconds": 0.006343
+    },
+    {
+      "run": 5,
+      "seconds": 0.006405
+    },
+    {
+      "run": 6,
+      "seconds": 0.006137
+    },
+    {
+      "run": 7,
+      "seconds": 0.006201
+    },
+    {
+      "run": 8,
+      "seconds": 0.006142
+    },
+    {
+      "run": 9,
+      "seconds": 0.006534
+    },
+    {
+      "run": 10,
+      "seconds": 0.006476
+    },
+    {
+      "run": 11,
+      "seconds": 0.006385
+    },
+    {
+      "run": 12,
+      "seconds": 0.006331
+    },
+    {
+      "run": 13,
+      "seconds": 0.006309
+    },
+    {
+      "run": 14,
+      "seconds": 0.006197
+    },
+    {
+      "run": 15,
+      "seconds": 0.006177
+    },
+    {
+      "run": 16,
+      "seconds": 0.006216
+    },
+    {
+      "run": 17,
+      "seconds": 0.006547
+    },
+    {
+      "run": 18,
+      "seconds": 0.006125
+    },
+    {
+      "run": 19,
+      "seconds": 0.006186
+    },
+    {
+      "run": 20,
+      "seconds": 0.00638
+    },
+    {
+      "run": 21,
+      "seconds": 0.00635
+    },
+    {
+      "run": 22,
+      "seconds": 0.006181
+    },
+    {
+      "run": 23,
+      "seconds": 0.006571
+    },
+    {
+      "run": 24,
+      "seconds": 0.006429
+    },
+    {
+      "run": 25,
+      "seconds": 0.006518
+    },
+    {
+      "run": 26,
+      "seconds": 0.006642
+    },
+    {
+      "run": 27,
+      "seconds": 0.006597
+    },
+    {
+      "run": 28,
+      "seconds": 0.006244
+    },
+    {
+      "run": 29,
+      "seconds": 0.006733
+    },
+    {
+      "run": 30,
+      "seconds": 0.006587
+    },
+    {
+      "run": 31,
+      "seconds": 0.006615
+    },
+    {
+      "run": 32,
+      "seconds": 0.006309
+    },
+    {
+      "run": 33,
+      "seconds": 0.006325
+    },
+    {
+      "run": 34,
+      "seconds": 0.006311
+    },
+    {
+      "run": 35,
+      "seconds": 0.00625
+    },
+    {
+      "run": 36,
+      "seconds": 0.006488
+    },
+    {
+      "run": 37,
+      "seconds": 0.006582
+    },
+    {
+      "run": 38,
+      "seconds": 0.006488
+    },
+    {
+      "run": 39,
+      "seconds": 0.006774
+    },
+    {
+      "run": 40,
+      "seconds": 0.006547
+    },
+    {
+      "run": 41,
+      "seconds": 0.006207
+    },
+    {
+      "run": 42,
+      "seconds": 0.00616
+    },
+    {
+      "run": 43,
+      "seconds": 0.006415
+    },
+    {
+      "run": 44,
+      "seconds": 0.006605
+    },
+    {
+      "run": 45,
+      "seconds": 0.006576
+    },
+    {
+      "run": 46,
+      "seconds": 0.006932
+    },
+    {
+      "run": 47,
+      "seconds": 0.006287
+    },
+    {
+      "run": 48,
+      "seconds": 0.006384
+    },
+    {
+      "run": 49,
+      "seconds": 0.00622
+    },
+    {
+      "run": 50,
+      "seconds": 0.006778
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 0.006408,
+    "trimmed_mean_seconds": 0.006403,
+    "std_seconds": 0.000195,
+    "min_seconds": 0.006125,
+    "max_seconds": 0.006932,
+    "median_seconds": 0.006384,
+    "p95_seconds": 0.006774
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "onnxruntime_version": "1.28.0",
+    "tokenizers_version": "0.20.3",
+    "numpy_version": "2.4.2",
+    "ort_intra_op_threads": 4,
+    "ort_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-03T00:21:56.654148+00:00",
+    "min_warmup_seconds": 2.0
+  }
+}

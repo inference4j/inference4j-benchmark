@@ -104,6 +104,10 @@ class BenchmarkResult:
     runs: list[RunResult]
     statistics: Statistics
     metadata: dict[str, Any]
+    # Optional: a second input for the same model (for example "sentence" and "paragraph"); part of the file name
+    variant: str | None = None
+    # Optional: what one call produced (generated tokens, audio seconds), for throughput and real-time factor
+    output_metrics: dict[str, Any] | None = None
 
 
 def _sysctl(name: str) -> str | None:
@@ -155,7 +159,10 @@ def _collect_metadata() -> dict[str, Any]:
                         ("transformers", "transformers_version"),
                         ("sentence_transformers", "sentence_transformers_version"),
                         ("tokenizers", "tokenizers_version"), ("timm", "timm_version"),
-                        ("numpy", "numpy_version"), ("PIL", "pillow_version"), ("cv2", "opencv_version")]:
+                        ("numpy", "numpy_version"), ("PIL", "pillow_version"), ("cv2", "opencv_version"),
+                        ("gliner", "gliner_version"), ("kokoro", "kokoro_version"), ("misaki", "misaki_version"),
+                        ("spacy", "spacy_version"), ("kittenml", "kittenml_version"),
+                        ("rtmlib", "rtmlib_version"), ("pyclipper", "pyclipper_version")]:
         mod = sys.modules.get(module)
         if mod is not None and getattr(mod, "__version__", None):
             meta[key] = mod.__version__
@@ -206,6 +213,7 @@ def run_benchmark(
     warmup_seconds: float = 2.0,
     device: str = "cpu",
     framework: str = "huggingface",
+    variant: str | None = None,
 ) -> BenchmarkResult:
     """Run a benchmark with warmup, timing, and statistics collection.
 
@@ -221,6 +229,7 @@ def run_benchmark(
         runs: Number of measured runs
         device: Device string (default "cpu")
         framework: Framework name (default "huggingface")
+        variant: Optional input variant (for example "sentence"), appended to the result file name
 
     Returns:
         BenchmarkResult with all timing data and statistics
@@ -269,18 +278,30 @@ def run_benchmark(
         runs=run_results,
         statistics=stats,
         metadata={**_collect_metadata(), "min_warmup_seconds": warmup_seconds},
+        variant=variant,
     )
 
 
+def _as_json(result: BenchmarkResult) -> dict[str, Any]:
+    """The result as a dict; the optional fields are left out when unset, as in the older result files."""
+    data = asdict(result)
+    for key in ("variant", "output_metrics"):
+        if data[key] is None:
+            del data[key]
+    return data
+
+
 def save_result(result: BenchmarkResult, output_dir: str = str(RESULTS_DIR)) -> Path:
-    """Save a benchmark result to a JSON file."""
+    """Save a benchmark result to a JSON file: <model id>[-<variant>]_<framework>.json."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     slug = result.inference4j_model_id.replace("/", "_")
+    if result.variant:
+        slug += f"-{result.variant}"
     filename = f"{slug}_{result.framework}.json"
     path = out / filename
     with open(path, "w") as f:
-        json.dump(asdict(result), f, indent=2)
+        json.dump(_as_json(result), f, indent=2)
     print(f"  Saved: {path}")
     return path
 
@@ -305,4 +326,4 @@ def finish(result: BenchmarkResult, args: argparse.Namespace) -> None:
     """Save result and optionally print JSON."""
     save_result(result, args.output_dir)
     if args.json:
-        print(json.dumps(asdict(result), indent=2))
+        print(json.dumps(_as_json(result), indent=2))

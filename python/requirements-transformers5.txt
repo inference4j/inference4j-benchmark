@@ -1,0 +1,27 @@
+# Second environment, for the scripts that need transformers 5 or the speech front ends (see BENCHMARK_NOTES.md):
+# bench_sam2.py, bench_moonshine.py, bench_marian.py, bench_gliner*.py (original library), bench_punctuation.py,
+# bench_rtmo.py, bench_ocr_ort.py, bench_kokoro*.py, bench_kitten_ort.py, bench_phonemizer.py.
+#
+#   python -m venv .venv-t5 && source .venv-t5/bin/activate
+#   pip install onnxruntime==1.28.0
+#   pip install -r requirements-transformers5.txt
+#   pip install --no-deps gliner==0.2.24 punctuators==0.0.7 rtmlib==0.0.16
+#
+# gliner, punctuators and rtmlib declare an unpinned onnxruntime dependency; installing them with --no-deps keeps
+# onnxruntime at the version the Java side uses. misaki needs the spaCy model en_core_web_sm 3.8.0, which is not on
+# PyPI (spaCy distributes it from its GitHub releases).
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.25.1
+sentencepiece==0.2.3
+misaki[en]==0.9.4
+kokoro==0.9.4
+spacy==3.8.18
+omegaconf==2.4.0
+pyclipper==1.4.0
+opencv-python==4.13.0.92
+pillow==12.1.1
+soundfile==0.13.1
+scipy==1.17.0
+numpy==2.5.5
+tqdm==4.70.1

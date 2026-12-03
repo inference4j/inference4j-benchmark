@@ -16,6 +16,10 @@
 
 package io.github.inference4j.benchmark;
 
+/**
+ * What one benchmark measures. {@code variant} names a second input for the same model (for example
+ * {@code "sentence"} and {@code "paragraph"}); it is part of the result file name, or {@code null}.
+ */
 public record BenchmarkConfig(
         String inference4jModelId,
         String modelName,
@@ -23,5 +27,11 @@ public record BenchmarkConfig(
         String inputDescription,
         String device,
         int warmupRuns,
-        int measuredRuns) {
+        int measuredRuns,
+        String variant) {
+
+    public BenchmarkConfig(String inference4jModelId, String modelName, String taskType, String inputDescription,
+                           String device, int warmupRuns, int measuredRuns) {
+        this(inference4jModelId, modelName, taskType, inputDescription, device, warmupRuns, measuredRuns, null);
+    }
 }

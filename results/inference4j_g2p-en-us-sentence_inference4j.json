@@ -1,0 +1,195 @@
+{
+  "inference4j_model_id" : "inference4j/g2p-en-us",
+  "framework" : "inference4j",
+  "model_name" : "EnglishPhonemizer (misaki US lexicons + G2P BART fallback)",
+  "task_type" : "phonemization",
+  "device" : "cpu",
+  "input_description" : "sentence, 9 words; timed: phonemize(text)",
+  "load_seconds" : 1.143234,
+  "warmup_runs" : 51210,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 5.1E-5
+  }, {
+    "run" : 2,
+    "seconds" : 9.6E-5
+  }, {
+    "run" : 3,
+    "seconds" : 6.0E-5
+  }, {
+    "run" : 4,
+    "seconds" : 1.88E-4
+  }, {
+    "run" : 5,
+    "seconds" : 6.3E-5
+  }, {
+    "run" : 6,
+    "seconds" : 4.3E-5
+  }, {
+    "run" : 7,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 8,
+    "seconds" : 4.4E-5
+  }, {
+    "run" : 9,
+    "seconds" : 4.3E-5
+  }, {
+    "run" : 10,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 11,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 12,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 13,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 14,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 15,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 16,
+    "seconds" : 4.2E-5
+  }, {
+    "run" : 17,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 18,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 19,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 20,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 21,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 22,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 23,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 24,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 25,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 26,
+    "seconds" : 5.0E-5
+  }, {
+    "run" : 27,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 28,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 29,
+    "seconds" : 4.2E-5
+  }, {
+    "run" : 30,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 31,
+    "seconds" : 4.2E-5
+  }, {
+    "run" : 32,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 33,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 34,
+    "seconds" : 4.2E-5
+  }, {
+    "run" : 35,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 36,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 37,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 38,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 39,
+    "seconds" : 4.2E-5
+  }, {
+    "run" : 40,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 41,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 42,
+    "seconds" : 4.1E-5
+  }, {
+    "run" : 43,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 44,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 45,
+    "seconds" : 4.0E-5
+  }, {
+    "run" : 46,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 47,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 48,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 49,
+    "seconds" : 3.9E-5
+  }, {
+    "run" : 50,
+    "seconds" : 3.9E-5
+  } ],
+  "statistics" : {
+    "mean_seconds" : 4.6E-5,
+    "trimmed_mean_seconds" : 4.3E-5,
+    "std_seconds" : 2.2E-5,
+    "min_seconds" : 3.9E-5,
+    "max_seconds" : 1.88E-4,
+    "median_seconds" : 4.1E-5,
+    "p95_seconds" : 6.3E-5
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:25:16.949850Z",
+    "min_warmup_seconds" : 2.0
+  },
+  "variant" : "sentence",
+  "output_metrics" : {
+    "phonemes" : "ðə kwˈɪk bɹˈWn fˈɑks ʤˈʌmps ˈOvəɹ ðə lˈAzi dˈɔɡ."
+  }
+}

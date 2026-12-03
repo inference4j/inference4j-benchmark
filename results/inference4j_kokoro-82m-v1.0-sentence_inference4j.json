@@ -1,0 +1,196 @@
+{
+  "inference4j_model_id" : "inference4j/kokoro-82m-v1.0",
+  "framework" : "inference4j",
+  "model_name" : "Kokoro 82M v1.0",
+  "task_type" : "text-to-speech",
+  "device" : "cpu",
+  "input_description" : "sentence, 9 words, default voice and speed; timed: text normalization, phonemization (EnglishPhonemizer), chunking, inference per chunk, trimming and joining the audio",
+  "load_seconds" : 1.513336,
+  "warmup_runs" : 5,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 1.511218
+  }, {
+    "run" : 2,
+    "seconds" : 1.406271
+  }, {
+    "run" : 3,
+    "seconds" : 1.675103
+  }, {
+    "run" : 4,
+    "seconds" : 1.601533
+  }, {
+    "run" : 5,
+    "seconds" : 1.566425
+  }, {
+    "run" : 6,
+    "seconds" : 1.622961
+  }, {
+    "run" : 7,
+    "seconds" : 1.376641
+  }, {
+    "run" : 8,
+    "seconds" : 1.433595
+  }, {
+    "run" : 9,
+    "seconds" : 1.444861
+  }, {
+    "run" : 10,
+    "seconds" : 1.453959
+  }, {
+    "run" : 11,
+    "seconds" : 1.64003
+  }, {
+    "run" : 12,
+    "seconds" : 1.61788
+  }, {
+    "run" : 13,
+    "seconds" : 1.578525
+  }, {
+    "run" : 14,
+    "seconds" : 1.511555
+  }, {
+    "run" : 15,
+    "seconds" : 1.446503
+  }, {
+    "run" : 16,
+    "seconds" : 1.409491
+  }, {
+    "run" : 17,
+    "seconds" : 1.573187
+  }, {
+    "run" : 18,
+    "seconds" : 1.598648
+  }, {
+    "run" : 19,
+    "seconds" : 1.457278
+  }, {
+    "run" : 20,
+    "seconds" : 1.626387
+  }, {
+    "run" : 21,
+    "seconds" : 1.468447
+  }, {
+    "run" : 22,
+    "seconds" : 1.453418
+  }, {
+    "run" : 23,
+    "seconds" : 1.601191
+  }, {
+    "run" : 24,
+    "seconds" : 1.341062
+  }, {
+    "run" : 25,
+    "seconds" : 1.376297
+  }, {
+    "run" : 26,
+    "seconds" : 1.437851
+  }, {
+    "run" : 27,
+    "seconds" : 1.466632
+  }, {
+    "run" : 28,
+    "seconds" : 1.299019
+  }, {
+    "run" : 29,
+    "seconds" : 1.478654
+  }, {
+    "run" : 30,
+    "seconds" : 1.61762
+  }, {
+    "run" : 31,
+    "seconds" : 1.667821
+  }, {
+    "run" : 32,
+    "seconds" : 1.574236
+  }, {
+    "run" : 33,
+    "seconds" : 1.434384
+  }, {
+    "run" : 34,
+    "seconds" : 1.302557
+  }, {
+    "run" : 35,
+    "seconds" : 1.507116
+  }, {
+    "run" : 36,
+    "seconds" : 1.492849
+  }, {
+    "run" : 37,
+    "seconds" : 1.411641
+  }, {
+    "run" : 38,
+    "seconds" : 1.574989
+  }, {
+    "run" : 39,
+    "seconds" : 1.396337
+  }, {
+    "run" : 40,
+    "seconds" : 1.403035
+  }, {
+    "run" : 41,
+    "seconds" : 1.351534
+  }, {
+    "run" : 42,
+    "seconds" : 1.544606
+  }, {
+    "run" : 43,
+    "seconds" : 1.373774
+  }, {
+    "run" : 44,
+    "seconds" : 1.448536
+  }, {
+    "run" : 45,
+    "seconds" : 1.427759
+  }, {
+    "run" : 46,
+    "seconds" : 1.502432
+  }, {
+    "run" : 47,
+    "seconds" : 1.580091
+  }, {
+    "run" : 48,
+    "seconds" : 1.289381
+  }, {
+    "run" : 49,
+    "seconds" : 1.681633
+  }, {
+    "run" : 50,
+    "seconds" : 1.281435
+  } ],
+  "statistics" : {
+    "mean_seconds" : 1.486768,
+    "trimmed_mean_seconds" : 1.486986,
+    "std_seconds" : 0.108123,
+    "min_seconds" : 1.281435,
+    "max_seconds" : 1.681633,
+    "median_seconds" : 1.46754,
+    "p95_seconds" : 1.667821
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:28:50.631587Z",
+    "min_warmup_seconds" : 2.0
+  },
+  "variant" : "sentence",
+  "output_metrics" : {
+    "audio_seconds" : 3.25,
+    "sample_rate" : 24000
+  }
+}

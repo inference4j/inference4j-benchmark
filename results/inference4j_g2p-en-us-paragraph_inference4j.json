@@ -1,0 +1,195 @@
+{
+  "inference4j_model_id" : "inference4j/g2p-en-us",
+  "framework" : "inference4j",
+  "model_name" : "EnglishPhonemizer (misaki US lexicons + G2P BART fallback)",
+  "task_type" : "phonemization",
+  "device" : "cpu",
+  "input_description" : "paragraph, 51 words; timed: phonemize(text)",
+  "load_seconds" : 1.12637,
+  "warmup_runs" : 8229,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 2.3E-4
+  }, {
+    "run" : 2,
+    "seconds" : 3.81E-4
+  }, {
+    "run" : 3,
+    "seconds" : 2.44E-4
+  }, {
+    "run" : 4,
+    "seconds" : 2.46E-4
+  }, {
+    "run" : 5,
+    "seconds" : 2.4E-4
+  }, {
+    "run" : 6,
+    "seconds" : 2.4E-4
+  }, {
+    "run" : 7,
+    "seconds" : 2.36E-4
+  }, {
+    "run" : 8,
+    "seconds" : 2.36E-4
+  }, {
+    "run" : 9,
+    "seconds" : 2.32E-4
+  }, {
+    "run" : 10,
+    "seconds" : 2.32E-4
+  }, {
+    "run" : 11,
+    "seconds" : 2.35E-4
+  }, {
+    "run" : 12,
+    "seconds" : 2.36E-4
+  }, {
+    "run" : 13,
+    "seconds" : 2.32E-4
+  }, {
+    "run" : 14,
+    "seconds" : 2.35E-4
+  }, {
+    "run" : 15,
+    "seconds" : 2.47E-4
+  }, {
+    "run" : 16,
+    "seconds" : 3.63E-4
+  }, {
+    "run" : 17,
+    "seconds" : 2.42E-4
+  }, {
+    "run" : 18,
+    "seconds" : 3.4E-4
+  }, {
+    "run" : 19,
+    "seconds" : 2.43E-4
+  }, {
+    "run" : 20,
+    "seconds" : 2.45E-4
+  }, {
+    "run" : 21,
+    "seconds" : 2.35E-4
+  }, {
+    "run" : 22,
+    "seconds" : 2.26E-4
+  }, {
+    "run" : 23,
+    "seconds" : 2.87E-4
+  }, {
+    "run" : 24,
+    "seconds" : 2.55E-4
+  }, {
+    "run" : 25,
+    "seconds" : 2.44E-4
+  }, {
+    "run" : 26,
+    "seconds" : 2.48E-4
+  }, {
+    "run" : 27,
+    "seconds" : 2.35E-4
+  }, {
+    "run" : 28,
+    "seconds" : 2.27E-4
+  }, {
+    "run" : 29,
+    "seconds" : 2.29E-4
+  }, {
+    "run" : 30,
+    "seconds" : 2.26E-4
+  }, {
+    "run" : 31,
+    "seconds" : 2.35E-4
+  }, {
+    "run" : 32,
+    "seconds" : 2.27E-4
+  }, {
+    "run" : 33,
+    "seconds" : 2.24E-4
+  }, {
+    "run" : 34,
+    "seconds" : 2.26E-4
+  }, {
+    "run" : 35,
+    "seconds" : 2.23E-4
+  }, {
+    "run" : 36,
+    "seconds" : 2.27E-4
+  }, {
+    "run" : 37,
+    "seconds" : 2.21E-4
+  }, {
+    "run" : 38,
+    "seconds" : 2.27E-4
+  }, {
+    "run" : 39,
+    "seconds" : 2.23E-4
+  }, {
+    "run" : 40,
+    "seconds" : 2.24E-4
+  }, {
+    "run" : 41,
+    "seconds" : 2.21E-4
+  }, {
+    "run" : 42,
+    "seconds" : 2.25E-4
+  }, {
+    "run" : 43,
+    "seconds" : 2.27E-4
+  }, {
+    "run" : 44,
+    "seconds" : 2.31E-4
+  }, {
+    "run" : 45,
+    "seconds" : 2.36E-4
+  }, {
+    "run" : 46,
+    "seconds" : 2.37E-4
+  }, {
+    "run" : 47,
+    "seconds" : 2.3E-4
+  }, {
+    "run" : 48,
+    "seconds" : 2.32E-4
+  }, {
+    "run" : 49,
+    "seconds" : 2.31E-4
+  }, {
+    "run" : 50,
+    "seconds" : 2.27E-4
+  } ],
+  "statistics" : {
+    "mean_seconds" : 2.42E-4,
+    "trimmed_mean_seconds" : 2.4E-4,
+    "std_seconds" : 3.3E-5,
+    "min_seconds" : 2.21E-4,
+    "max_seconds" : 3.81E-4,
+    "median_seconds" : 2.33E-4,
+    "p95_seconds" : 3.4E-4
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:25:59.033219Z",
+    "min_warmup_seconds" : 2.0
+  },
+  "variant" : "paragraph",
+  "output_metrics" : {
+    "phonemes" : "lˌiənˈɑɹdO də vˈɪnʧi fˈɪld θˈWzᵊndz ʌv nˈOtbˌʊk pˈAʤᵻz wɪð dɹˈYŋz ʌv məʃˈinz, bˈɜɹdz ænd wˈɔTəɹ. hˌi ɹˈOt mˈOst ʌv ðˌɛm ɪn mˈɪɹəɹ skɹˈɪpt, fɹʌm ɹˈIt tə lˈɛft, ænd mˈɛni wɜɹ nˈɛvəɹ pˈʌblɪʃt ɪn hɪz lˈIftˌIm. sˈɛnʧəɹiz lˈATəɹ, ˌɛnʤənˈɪɹz bˈɪlt sˌʌm ʌv hɪz dəzˈInz ænd fˈWnd ðæt sˈɛvəɹəl ʌv ðˌɛm ˈækʧəwəli wˈɜɹkt."
+  }
+}

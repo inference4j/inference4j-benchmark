@@ -1,0 +1,195 @@
+{
+  "inference4j_model_id" : "inference4j/pp-ocrv6-tiny-det",
+  "framework" : "inference4j",
+  "model_name" : "PP-OCRv6 tiny OCR pipeline",
+  "task_type" : "ocr",
+  "device" : "cpu",
+  "input_description" : "text.jpg 853x480 (decoded); timed: OcrPipeline.read with the tiny detector and tiny recognizer (detection preprocessing, inference, box extraction, crop and recognition of every line, CTC decoding); JPEG decoding excluded",
+  "load_seconds" : 0.821974,
+  "warmup_runs" : 81,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.023219
+  }, {
+    "run" : 2,
+    "seconds" : 0.023306
+  }, {
+    "run" : 3,
+    "seconds" : 0.023504
+  }, {
+    "run" : 4,
+    "seconds" : 0.023875
+  }, {
+    "run" : 5,
+    "seconds" : 0.023519
+  }, {
+    "run" : 6,
+    "seconds" : 0.023633
+  }, {
+    "run" : 7,
+    "seconds" : 0.02352
+  }, {
+    "run" : 8,
+    "seconds" : 0.02328
+  }, {
+    "run" : 9,
+    "seconds" : 0.024234
+  }, {
+    "run" : 10,
+    "seconds" : 0.023523
+  }, {
+    "run" : 11,
+    "seconds" : 0.023767
+  }, {
+    "run" : 12,
+    "seconds" : 0.035714
+  }, {
+    "run" : 13,
+    "seconds" : 0.027793
+  }, {
+    "run" : 14,
+    "seconds" : 0.02363
+  }, {
+    "run" : 15,
+    "seconds" : 0.023683
+  }, {
+    "run" : 16,
+    "seconds" : 0.02329
+  }, {
+    "run" : 17,
+    "seconds" : 0.023674
+  }, {
+    "run" : 18,
+    "seconds" : 0.024114
+  }, {
+    "run" : 19,
+    "seconds" : 0.023676
+  }, {
+    "run" : 20,
+    "seconds" : 0.024049
+  }, {
+    "run" : 21,
+    "seconds" : 0.023501
+  }, {
+    "run" : 22,
+    "seconds" : 0.023365
+  }, {
+    "run" : 23,
+    "seconds" : 0.023669
+  }, {
+    "run" : 24,
+    "seconds" : 0.023412
+  }, {
+    "run" : 25,
+    "seconds" : 0.02339
+  }, {
+    "run" : 26,
+    "seconds" : 0.024291
+  }, {
+    "run" : 27,
+    "seconds" : 0.023707
+  }, {
+    "run" : 28,
+    "seconds" : 0.023578
+  }, {
+    "run" : 29,
+    "seconds" : 0.023473
+  }, {
+    "run" : 30,
+    "seconds" : 0.02513
+  }, {
+    "run" : 31,
+    "seconds" : 0.023453
+  }, {
+    "run" : 32,
+    "seconds" : 0.02336
+  }, {
+    "run" : 33,
+    "seconds" : 0.023596
+  }, {
+    "run" : 34,
+    "seconds" : 0.023981
+  }, {
+    "run" : 35,
+    "seconds" : 0.023778
+  }, {
+    "run" : 36,
+    "seconds" : 0.023599
+  }, {
+    "run" : 37,
+    "seconds" : 0.023467
+  }, {
+    "run" : 38,
+    "seconds" : 0.023442
+  }, {
+    "run" : 39,
+    "seconds" : 0.023468
+  }, {
+    "run" : 40,
+    "seconds" : 0.023622
+  }, {
+    "run" : 41,
+    "seconds" : 0.023561
+  }, {
+    "run" : 42,
+    "seconds" : 0.023603
+  }, {
+    "run" : 43,
+    "seconds" : 0.023731
+  }, {
+    "run" : 44,
+    "seconds" : 0.024388
+  }, {
+    "run" : 45,
+    "seconds" : 0.023405
+  }, {
+    "run" : 46,
+    "seconds" : 0.02333
+  }, {
+    "run" : 47,
+    "seconds" : 0.023897
+  }, {
+    "run" : 48,
+    "seconds" : 0.023288
+  }, {
+    "run" : 49,
+    "seconds" : 0.023319
+  }, {
+    "run" : 50,
+    "seconds" : 0.02355
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.023967,
+    "trimmed_mean_seconds" : 0.023738,
+    "std_seconds" : 0.001826,
+    "min_seconds" : 0.023219,
+    "max_seconds" : 0.035714,
+    "median_seconds" : 0.023587,
+    "p95_seconds" : 0.02513
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:21:27.080722Z",
+    "min_warmup_seconds" : 2.0
+  },
+  "output_metrics" : {
+    "output_text" : "PEPSI",
+    "lines" : 1
+  }
+}

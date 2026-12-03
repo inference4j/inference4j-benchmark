@@ -38,6 +38,28 @@ public class BenchmarkRunner {
         REGISTRY.put("sentence-embed", SentenceEmbedBenchmark::new);
         REGISTRY.put("reranker", RerankerBenchmark::new);
         REGISTRY.put("text-classify", TextClassifyBenchmark::new);
+        // Vision
+        REGISTRY.put("rtmo", RtmoBenchmark::new);
+        REGISTRY.put("sam2", Sam2Benchmark::new);
+        REGISTRY.put("ocr", OcrBenchmark::new);
+        // Text
+        REGISTRY.put("zero-shot", ZeroShotBenchmark::new);
+        REGISTRY.put("prompt-injection", PromptInjectionBenchmark::new);
+        REGISTRY.put("gliner", GlinerBenchmark::small);
+        REGISTRY.put("gliner-pii", GlinerBenchmark::pii);
+        REGISTRY.put("punctuation", PunctuationBenchmark::new);
+        REGISTRY.put("marian", GenerationBenchmark::marian);
+        REGISTRY.put("flan-t5", GenerationBenchmark::flanT5);
+        REGISTRY.put("gpt2", GenerationBenchmark::gpt2);
+        // Speech recognition
+        REGISTRY.put("moonshine-tiny", () -> new MoonshineBenchmark("tiny"));
+        REGISTRY.put("moonshine-small", () -> new MoonshineBenchmark("small"));
+        // Text to speech
+        for (String variant : new String[] {"sentence", "paragraph"}) {
+            REGISTRY.put("kitten-" + variant, () -> new SpeechSynthesisBenchmark("kitten", variant));
+            REGISTRY.put("kokoro-" + variant, () -> new SpeechSynthesisBenchmark("kokoro", variant));
+            REGISTRY.put("phonemizer-" + variant, () -> new PhonemizerBenchmark(variant));
+        }
     }
 
     public static void main(String[] args) {

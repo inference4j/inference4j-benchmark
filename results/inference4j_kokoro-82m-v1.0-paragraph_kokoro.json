@@ -1,0 +1,132 @@
+{
+  "inference4j_model_id": "inference4j/kokoro-82m-v1.0",
+  "framework": "kokoro",
+  "model_name": "hexgrad/Kokoro-82M",
+  "task_type": "text-to-speech",
+  "device": "cpu",
+  "input_description": "paragraph, 304 characters; timed: KPipeline call (misaki G2P, chunking, PyTorch inference), chunks joined",
+  "load_seconds": 2.527576,
+  "warmup_runs": 5,
+  "measured_runs": 20,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 1.250393
+    },
+    {
+      "run": 2,
+      "seconds": 1.250941
+    },
+    {
+      "run": 3,
+      "seconds": 1.24894
+    },
+    {
+      "run": 4,
+      "seconds": 1.247168
+    },
+    {
+      "run": 5,
+      "seconds": 1.251147
+    },
+    {
+      "run": 6,
+      "seconds": 1.252862
+    },
+    {
+      "run": 7,
+      "seconds": 1.252266
+    },
+    {
+      "run": 8,
+      "seconds": 1.251549
+    },
+    {
+      "run": 9,
+      "seconds": 1.255479
+    },
+    {
+      "run": 10,
+      "seconds": 1.2646
+    },
+    {
+      "run": 11,
+      "seconds": 1.273148
+    },
+    {
+      "run": 12,
+      "seconds": 1.253305
+    },
+    {
+      "run": 13,
+      "seconds": 1.254441
+    },
+    {
+      "run": 14,
+      "seconds": 1.251129
+    },
+    {
+      "run": 15,
+      "seconds": 1.267374
+    },
+    {
+      "run": 16,
+      "seconds": 1.251547
+    },
+    {
+      "run": 17,
+      "seconds": 1.264029
+    },
+    {
+      "run": 18,
+      "seconds": 1.253258
+    },
+    {
+      "run": 19,
+      "seconds": 1.268798
+    },
+    {
+      "run": 20,
+      "seconds": 1.259962
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 1.256117,
+    "trimmed_mean_seconds": 1.255668,
+    "std_seconds": 0.007449,
+    "min_seconds": 1.247168,
+    "max_seconds": 1.273148,
+    "median_seconds": 1.25306,
+    "p95_seconds": 1.268798
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "torch_version": "2.10.0",
+    "transformers_version": "5.25.1",
+    "tokenizers_version": "0.23.3",
+    "numpy_version": "2.5.5",
+    "pillow_version": "12.1.1",
+    "kokoro_version": "0.9.4",
+    "misaki_version": "0.9.4",
+    "spacy_version": "3.8.18",
+    "torch_intra_op_threads": 4,
+    "torch_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-03T00:37:27.842369+00:00",
+    "min_warmup_seconds": 2.0
+  },
+  "variant": "paragraph",
+  "output_metrics": {
+    "audio_seconds": 18.975,
+    "sample_rate": 24000,
+    "phonemes": 309,
+    "chunks": 1
+  }
+}

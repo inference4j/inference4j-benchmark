@@ -109,6 +109,9 @@ public final class BenchmarkHarness {
     public static void saveResult(BenchmarkResult result, Path outputDir) throws IOException {
         Files.createDirectories(outputDir);
         String slug = result.getInference4jModelId().replace("/", "_");
+        if (result.getVariant() != null) {
+            slug += "-" + result.getVariant();
+        }
         Path file = outputDir.resolve(slug + "_inference4j.json");
         MAPPER.writeValue(file.toFile(), result);
         System.out.printf("  Saved: %s%n", file);

@@ -1,9 +1,17 @@
 """Generate the static SVG charts in results/charts/ from the result JSON files.
 
-  latency-per-model.svg   median latency per model: inference4j, Python onnxruntime on the same ONNX file,
-                          Python with the model's original library (log scale, p95 as a thin whisker)
-  detectors-ap-latency.svg  COCO subset AP vs median latency for the object detector presets
-                          (results/coco191/detectors-191.json), marked by weights license
+One latency chart per model family, each comparing inference4j, Python onnxruntime on the same ONNX file and
+Python with the model's original library (bars: median, thin whisker: p95, log scale where values span decades):
+
+  vision.svg               image classification, CLIP, object detection (inference4j only), pose, SAM 2,
+                           text detection, OCR
+  text.svg                 embeddings, reranking, classification, zero-shot, prompt injection, NER and PII,
+                           punctuation
+  generation.svg           translation, summarization and GPT-2: generated tokens per second
+  speech-recognition.svg   Wav2Vec2, Moonshine, Silero VAD
+  text-to-speech.svg       Kitten and Kokoro real-time factor
+  detectors-ap-latency.svg COCO subset AP vs median latency for the object detector presets
+                           (results/coco191/detectors-191.json), marked by weights license
 
 Charts use a white background and dark text, so they read the same on light and dark pages.
 
@@ -22,26 +30,22 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter  # noqa: E402
 
-from compare import ORIGINAL, per_model_rows  # noqa: E402
+from compare import JAVA, ORIGINAL, ORT, per_model_rows  # noqa: E402
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 # Categorical slots in fixed order (inference4j, Python onnxruntime, Python original library)
 SERIES = [
-    ("inference4j", "inference4j (Java)", "#257de0"),
-    ("python-onnxruntime", "Python onnxruntime, same ONNX file", "#f47230"),
-    (ORIGINAL, "Python, original library", "#00b894"),
+    (JAVA, "inference4j", "#257de0"),
+    (ORT, "Python: ONNX Runtime", "#f47230"),
+    (ORIGINAL, "Python: PyTorch, transformers or other", "#00b894"),
 ]
-CHART_LABELS = {  # short enough to sit under a group of three bars
-    "inference4j/all-MiniLM-L6-v2": "MiniLM-L6\nembeddings",
-    "inference4j/ms-marco-MiniLM-L-6-v2": "ms-marco MiniLM\nreranker",
-    "inference4j/distilbert-base-uncased-finetuned-sst-2-english": "DistilBERT\nSST-2",
-    "inference4j/silero-vad": "Silero VAD",
-    "inference4j/efficientnet-lite4": "EfficientNet\nLite4",
-    "inference4j/resnet50-v1-7": "ResNet-50",
-    "inference4j/clip-vit-base-patch32": "CLIP\nViT-B/32",
-    "inference4j/wav2vec2-base-960h": "Wav2Vec2\nBase 960h",
-    "inference4j/craft-mlt-25k": "CRAFT\nMLT-25K",
+# Object detectors measured by the detector runner (inference4j only, 100 calls over 10 COCO images)
+DETECTORS = {
+    "inference4j/yolov8n": "YOLOv8n",
+    "inference4j/yolo26n": "YOLO26n",
+    "inference4j/dfine-nano-coco": "D-FINE nano",
+    "inference4j/rtdetr-v2-r18vd": "RT-DETRv2 R18",
 }
 TEXT = "#191919"
 TEXT_SECONDARY = "#666666"
@@ -50,6 +54,7 @@ LICENSES = {  # weights license per detector family, with marker shape as second
     "Apache-2.0": ("#257de0", "o"),
     "AGPL-3.0": ("#f47230", "^"),
 }
+BAR = 0.26  # bar height; three bars per model
 
 
 def _style() -> None:
@@ -71,54 +76,138 @@ def _style() -> None:
     })
 
 
-def _ms(value: float) -> str:
+def _num(value: float) -> str:
     return f"{value:.0f}" if value >= 100 else f"{value:.1f}" if value >= 10 else f"{value:.2f}"
 
 
-def latency_chart(results_dir: Path, out: Path) -> None:
-    rows = per_model_rows(results_dir)
-    fig, ax = plt.subplots(figsize=(13, 5.8))
-    width = 0.27
-    for s, (key, label, color) in enumerate(SERIES):
-        offset = (s - 1) * width
-        for i, row in enumerate(rows):
-            result = row["frameworks"].get(key)
-            if result is None:
-                continue
-            median, p95 = result["median_ms"], result["p95_ms"]
-            ax.bar(i + offset, median, width * 0.92, color=color, label=label,
-                   zorder=2)
-            ax.plot([i + offset] * 2, [median, p95], color=TEXT, linewidth=1, zorder=3)
-            ax.text(i + offset, p95 * 1.08, _ms(median), ha="center", va="bottom", fontsize=7.5, color=TEXT,
-                    rotation=90)
-    # one legend entry per series
-    handles, labels = ax.get_legend_handles_labels()
-    unique = dict(zip(labels, handles))
-    ax.legend([unique[label] for _, label, _ in SERIES if label in unique],
-              [label for _, label, _ in SERIES if label in unique],
-              loc="upper left", frameon=False, ncol=3, bbox_to_anchor=(0, 1.1))
-    ax.set_yscale("log")
-    ax.yaxis.set_major_locator(LogLocator(base=10))
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-    ax.yaxis.set_minor_formatter(NullFormatter())
-    ax.set_ylim(0.5, max(r["frameworks"][k]["p95_ms"] for r in rows for k in r["frameworks"]) * 3)
-    ax.set_ylabel("Median latency per call, ms (log scale)")
-    ax.set_xticks(range(len(rows)))
-    ax.set_xticklabels([f"{CHART_LABELS.get(r['model_id'], r['label'])}\n{r['original'] or '(no original run)'}"
-                        for r in rows], fontsize=7.8)
-    ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
+def _log_axis(ax, values: list[float]) -> None:
+    ax.set_xscale("log")
+    ax.xaxis.set_major_locator(LogLocator(base=10))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_xlim(min(values) / 2.5, max(values) * 4)
+
+
+def _bars(ax, groups: list[dict], value, whisker, fmt=_num, log: bool = True) -> list[float]:
+    """Horizontal grouped bars, one group per entry (top to bottom), up to three series per group.
+
+    value(entry) and whisker(entry) give the bar end and the p95 end for one framework entry. Returns the values.
+    """
+    values, labels = [], []
+    for i, group in enumerate(groups):
+        present = [(key, color) for key, _, color in SERIES if key in group["frameworks"]]
+        for s, (key, color) in enumerate(present):  # the bars of a group stay centered on its tick
+            entry = group["frameworks"][key]
+            y = i + (s - (len(present) - 1) / 2) * BAR
+            v, w = value(entry), whisker(entry)
+            ax.barh(y, v, BAR * 0.86, color=color, zorder=2)
+            ax.plot([v, w], [y, y], color=TEXT, linewidth=1, zorder=3)
+            values += [v, w]
+            labels.append((max(v, w), y, fmt(v)))
+    span = max(values)
+    for x, y, text in labels:  # value labels just past the bar or whisker end
+        ax.text(x * 1.08 if log else x + span * 0.012, y, text, va="center", ha="left", fontsize=7.5, color=TEXT)
+    ax.set_yticks(range(len(groups)))
+    ax.set_yticklabels([g["tick"] for g in groups], fontsize=8.5)
+    ax.set_ylim(len(groups) - 0.5, -0.5)  # first group at the top
+    ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
     ax.set_axisbelow(True)
-    meta = rows[0]["metadata"]
-    fig.text(0.01, 0.01,
-             f"CPU only, {meta.get('cpu_model', 'unknown CPU')}, ONNX Runtime 4 intra-op / 1 inter-op threads, "
-             f"PyTorch 4 / 1. Bars: median; whisker: p95. Second line under each model: the original library.",
-             fontsize=8, color=TEXT_SECONDARY)
-    fig.suptitle("Per-model latency: inference4j vs Python", x=0.01, ha="left", fontsize=13, fontweight="bold",
-                 y=0.99)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.97))
+    return values
+
+
+def _legend(fig, groups: list[dict]) -> None:
+    present = {k for g in groups for k in g["frameworks"]}
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for k, _, c in SERIES if k in present]
+    fig.legend(handles, [label for k, label, _ in SERIES if k in present], loc="upper left", frameon=False,
+               ncol=3, bbox_to_anchor=(0.01, 1 - 0.4 / fig.get_figheight()), fontsize=9)
+
+
+def _finish(fig, title: str, note: str, out: Path, groups_count: int, top_inches: float = 0.72) -> None:
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13, fontweight="bold", y=0.995)
+    fig.text(0.01, 0.008, note, fontsize=7.8, color=TEXT_SECONDARY, va="bottom")
+    top = 1 - top_inches / fig.get_figheight()
+    bottom = (0.2 + 0.14 * note.count("\n")) / fig.get_figheight()
+    fig.tight_layout(rect=(0, bottom, 1, top))
+    fig.subplots_adjust(top=top)
     fig.savefig(out, metadata={"Date": None})
     plt.close(fig)
     print(f"Saved {out}")
+
+
+def _tick(row: dict) -> str:
+    library = row.get("original")
+    return f"{row['label']}\n{library or 'no original-library run'}"
+
+
+def _machine(rows: list[dict]) -> str:
+    meta = next((r["metadata"] for r in rows if "metadata" in r), {})
+    return meta.get("cpu_model", "unknown CPU")
+
+
+def latency_family_chart(rows: list[dict], title: str, out: Path, extra: list[dict] | None = None,
+                         extra_after: str | None = None, extra_note: str = "") -> None:
+    groups = [dict(r, tick=_tick(r)) for r in rows]
+    if extra:  # insert after the row named by extra_after, else at the end
+        at = next((i + 1 for i, g in enumerate(groups) if g["model_id"] == extra_after), len(groups))
+        groups[at:at] = extra
+    fig, ax = plt.subplots(figsize=(10, 0.62 * len(groups) + 1.6))
+    values = _bars(ax, groups, lambda e: e["median_ms"], lambda e: e["p95_ms"])
+    _log_axis(ax, values)
+    ax.set_xlabel("Median latency per call, ms (log scale)")
+    _legend(fig, groups)
+    _finish(fig, title, f"CPU only, {_machine(rows)}, ONNX Runtime 4 intra-op / 1 inter-op threads, PyTorch 4 / 1. "
+                        f"Bars: median; whisker: p95. Second line: the original library.{extra_note}",
+            out, len(groups))
+
+
+def detector_groups(results_dir: Path) -> list[dict]:
+    groups = []
+    for model_id, label in DETECTORS.items():
+        f = results_dir / f"{model_id.replace('/', '_')}_inference4j.json"
+        if not f.exists():
+            continue
+        r = json.loads(f.read_text())
+        st = r["statistics"]
+        groups.append({"model_id": model_id, "tick": f"{label}\ninference4j only, COCO images",
+                       "frameworks": {JAVA: {"median_ms": st["median_seconds"] * 1000,
+                                             "p95_ms": st["p95_seconds"] * 1000}}})
+    return groups
+
+
+def generation_chart(rows: list[dict], out: Path) -> None:
+    groups = []
+    for r in rows:
+        tokens = r["frameworks"][JAVA].get("generated_tokens")
+        groups.append(dict(r, tick=f"{r['label']}\n{tokens} tokens, {r.get('original') or '-'}"))
+    fig, ax = plt.subplots(figsize=(10, 0.75 * len(groups) + 1.6))
+    values = _bars(ax, groups, lambda e: e["tokens_per_second"],
+                   lambda e: e["generated_tokens"] / e["p95_ms"] * 1000, fmt=lambda v: f"{v:.0f}", log=False)
+    ax.set_xlim(0, max(values) * 1.18)
+    ax.set_xlabel("Generated tokens per second, whole call (higher is better)")
+    _legend(fig, groups)
+    _finish(fig, "Text generation: inference4j vs Python",
+            f"CPU only, {_machine(rows)}, 4 / 1 threads, greedy decoding with a KV cache on every side. Tokens per "
+            "second = generated tokens / median call time\n(tokenization, encoder or prefill, decoding). Whisker: the "
+            "same at p95 latency. Second line: tokens per call (the same on every side) and the original library.",
+            out, len(groups))
+
+
+def tts_chart(rows: list[dict], out: Path) -> None:
+    synth = [r for r in rows if "phonemizer" not in r["label"]]
+    fig, ax = plt.subplots(figsize=(10, 0.75 * max(len(synth), 1) + 1.9))
+    groups = []
+    for r in synth:
+        audio = r["frameworks"][JAVA].get("audio_seconds")
+        groups.append(dict(r, tick=f"{r['label']}\n{audio:.1f} s of audio, {r.get('original') or '-'}"))
+    values = _bars(ax, groups, lambda e: e["real_time_factor"],
+                   lambda e: e["p95_ms"] / 1000 / e["audio_seconds"], fmt=lambda v: f"{v:.3f}")
+    _log_axis(ax, values)
+    ax.set_xlabel("Real-time factor: call time / audio length (log scale, lower is faster)")
+    _legend(fig, groups)
+    _finish(fig, "Text to speech: inference4j vs Python",
+            f"CPU only, {_machine(rows)}, 4 / 1 threads. Bars: median; whisker: p95. Each side uses its own audio "
+            "length; the label shows inference4j's.",
+            out, len(groups), top_inches=0.95)
 
 
 def detector_chart(results_dir: Path, out: Path) -> None:
@@ -165,7 +254,19 @@ def main() -> None:
     charts = results_dir / "charts"
     charts.mkdir(parents=True, exist_ok=True)
     _style()
-    latency_chart(results_dir, charts / "latency-per-model.svg")
+    rows = per_model_rows(results_dir)
+    family = {}
+    for r in rows:
+        family.setdefault(r["family"], []).append(r)
+    latency_family_chart(family.get("vision", []), "Vision: inference4j vs Python", charts / "vision.svg",
+                         extra=detector_groups(results_dir), extra_after="inference4j/clip-vit-base-patch32",
+                         extra_note="\nDetectors: detect(BufferedImage), 100 calls over 10 COCO images, "
+                                    "no Python latency run (see detectors-ap-latency.svg for accuracy).")
+    latency_family_chart(family.get("text", []), "Text: inference4j vs Python", charts / "text.svg")
+    generation_chart(family.get("generation", []), charts / "generation.svg")
+    latency_family_chart(family.get("speech-recognition", []), "Speech recognition: inference4j vs Python",
+                         charts / "speech-recognition.svg", extra_note="\nAll inputs: the same 11 s clip, 16 kHz.")
+    tts_chart(family.get("text-to-speech", []), charts / "text-to-speech.svg")
     detector_chart(results_dir, charts / "detectors-ap-latency.svg")
 
 

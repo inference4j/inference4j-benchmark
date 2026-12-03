@@ -1,0 +1,191 @@
+{
+  "inference4j_model_id" : "inference4j/gliner-pii-base-v1.0",
+  "framework" : "inference4j",
+  "model_name" : "GLiNER PII base v1.0",
+  "task_type" : "named-entity-recognition",
+  "device" : "cpu",
+  "input_description" : "12-word sentence + 3 labels (person, email, phone number), threshold 0.5; timed: word splitting, tokenization, inference, span decoding and greedy overlap removal",
+  "load_seconds" : 1.272597,
+  "warmup_runs" : 206,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.009493
+  }, {
+    "run" : 2,
+    "seconds" : 0.00956
+  }, {
+    "run" : 3,
+    "seconds" : 0.009529
+  }, {
+    "run" : 4,
+    "seconds" : 0.009521
+  }, {
+    "run" : 5,
+    "seconds" : 0.010439
+  }, {
+    "run" : 6,
+    "seconds" : 0.009787
+  }, {
+    "run" : 7,
+    "seconds" : 0.009571
+  }, {
+    "run" : 8,
+    "seconds" : 0.009548
+  }, {
+    "run" : 9,
+    "seconds" : 0.009528
+  }, {
+    "run" : 10,
+    "seconds" : 0.00992
+  }, {
+    "run" : 11,
+    "seconds" : 0.009545
+  }, {
+    "run" : 12,
+    "seconds" : 0.009399
+  }, {
+    "run" : 13,
+    "seconds" : 0.009685
+  }, {
+    "run" : 14,
+    "seconds" : 0.009488
+  }, {
+    "run" : 15,
+    "seconds" : 0.009417
+  }, {
+    "run" : 16,
+    "seconds" : 0.009406
+  }, {
+    "run" : 17,
+    "seconds" : 0.009825
+  }, {
+    "run" : 18,
+    "seconds" : 0.009713
+  }, {
+    "run" : 19,
+    "seconds" : 0.013499
+  }, {
+    "run" : 20,
+    "seconds" : 0.014047
+  }, {
+    "run" : 21,
+    "seconds" : 0.012776
+  }, {
+    "run" : 22,
+    "seconds" : 0.013552
+  }, {
+    "run" : 23,
+    "seconds" : 0.01276
+  }, {
+    "run" : 24,
+    "seconds" : 0.013061
+  }, {
+    "run" : 25,
+    "seconds" : 0.013804
+  }, {
+    "run" : 26,
+    "seconds" : 0.015085
+  }, {
+    "run" : 27,
+    "seconds" : 0.013715
+  }, {
+    "run" : 28,
+    "seconds" : 0.008505
+  }, {
+    "run" : 29,
+    "seconds" : 0.009592
+  }, {
+    "run" : 30,
+    "seconds" : 0.00927
+  }, {
+    "run" : 31,
+    "seconds" : 0.009431
+  }, {
+    "run" : 32,
+    "seconds" : 0.009247
+  }, {
+    "run" : 33,
+    "seconds" : 0.009438
+  }, {
+    "run" : 34,
+    "seconds" : 0.009452
+  }, {
+    "run" : 35,
+    "seconds" : 0.010477
+  }, {
+    "run" : 36,
+    "seconds" : 0.01076
+  }, {
+    "run" : 37,
+    "seconds" : 0.009754
+  }, {
+    "run" : 38,
+    "seconds" : 0.009599
+  }, {
+    "run" : 39,
+    "seconds" : 0.009723
+  }, {
+    "run" : 40,
+    "seconds" : 0.009565
+  }, {
+    "run" : 41,
+    "seconds" : 0.009385
+  }, {
+    "run" : 42,
+    "seconds" : 0.009519
+  }, {
+    "run" : 43,
+    "seconds" : 0.009509
+  }, {
+    "run" : 44,
+    "seconds" : 0.009642
+  }, {
+    "run" : 45,
+    "seconds" : 0.009506
+  }, {
+    "run" : 46,
+    "seconds" : 0.009848
+  }, {
+    "run" : 47,
+    "seconds" : 0.009875
+  }, {
+    "run" : 48,
+    "seconds" : 0.009714
+  }, {
+    "run" : 49,
+    "seconds" : 0.009369
+  }, {
+    "run" : 50,
+    "seconds" : 0.013387
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.010405,
+    "trimmed_mean_seconds" : 0.010347,
+    "std_seconds" : 0.001656,
+    "min_seconds" : 0.008505,
+    "max_seconds" : 0.015085,
+    "median_seconds" : 0.009596,
+    "p95_seconds" : 0.013804
+  },
+  "metadata" : {
+    "java_version" : "21.0.2",
+    "java_vendor" : "GraalVM Community",
+    "jvm" : "OpenJDK 64-Bit Server VM 21.0.2+13-jvmci-23.1-b30",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.15.0",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Mac OS X 26.2",
+    "arch" : "aarch64",
+    "logical_cores" : 14,
+    "cpu_model" : "Apple M4 Pro",
+    "physical_cores" : 14,
+    "performance_cores" : 10,
+    "efficiency_cores" : 4,
+    "ram_gb" : 48,
+    "timestamp" : "2026-12-03T00:22:25.957535Z",
+    "min_warmup_seconds" : 2.0
+  }
+}

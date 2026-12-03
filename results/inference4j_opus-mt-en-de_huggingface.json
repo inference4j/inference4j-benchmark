@@ -1,0 +1,247 @@
+{
+  "inference4j_model_id": "inference4j/opus-mt-en-de",
+  "framework": "huggingface",
+  "model_name": "Helsinki-NLP/opus-mt-en-de",
+  "task_type": "translation",
+  "device": "cpu",
+  "input_description": "15-word English sentence to German; timed: tokenization, generate() with greedy decoding (num_beams=1, KV cache) until EOS, detokenization",
+  "load_seconds": 1.535752,
+  "warmup_runs": 36,
+  "measured_runs": 50,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.055896
+    },
+    {
+      "run": 2,
+      "seconds": 0.055158
+    },
+    {
+      "run": 3,
+      "seconds": 0.057222
+    },
+    {
+      "run": 4,
+      "seconds": 0.060002
+    },
+    {
+      "run": 5,
+      "seconds": 0.058746
+    },
+    {
+      "run": 6,
+      "seconds": 0.054034
+    },
+    {
+      "run": 7,
+      "seconds": 0.055423
+    },
+    {
+      "run": 8,
+      "seconds": 0.05467
+    },
+    {
+      "run": 9,
+      "seconds": 0.056204
+    },
+    {
+      "run": 10,
+      "seconds": 0.058319
+    },
+    {
+      "run": 11,
+      "seconds": 0.056324
+    },
+    {
+      "run": 12,
+      "seconds": 0.056018
+    },
+    {
+      "run": 13,
+      "seconds": 0.055478
+    },
+    {
+      "run": 14,
+      "seconds": 0.054693
+    },
+    {
+      "run": 15,
+      "seconds": 0.057865
+    },
+    {
+      "run": 16,
+      "seconds": 0.053273
+    },
+    {
+      "run": 17,
+      "seconds": 0.054243
+    },
+    {
+      "run": 18,
+      "seconds": 0.052898
+    },
+    {
+      "run": 19,
+      "seconds": 0.055396
+    },
+    {
+      "run": 20,
+      "seconds": 0.053385
+    },
+    {
+      "run": 21,
+      "seconds": 0.058662
+    },
+    {
+      "run": 22,
+      "seconds": 0.055249
+    },
+    {
+      "run": 23,
+      "seconds": 0.054008
+    },
+    {
+      "run": 24,
+      "seconds": 0.05364
+    },
+    {
+      "run": 25,
+      "seconds": 0.054424
+    },
+    {
+      "run": 26,
+      "seconds": 0.053771
+    },
+    {
+      "run": 27,
+      "seconds": 0.057206
+    },
+    {
+      "run": 28,
+      "seconds": 0.05359
+    },
+    {
+      "run": 29,
+      "seconds": 0.053832
+    },
+    {
+      "run": 30,
+      "seconds": 0.054661
+    },
+    {
+      "run": 31,
+      "seconds": 0.054216
+    },
+    {
+      "run": 32,
+      "seconds": 0.057925
+    },
+    {
+      "run": 33,
+      "seconds": 0.054134
+    },
+    {
+      "run": 34,
+      "seconds": 0.052445
+    },
+    {
+      "run": 35,
+      "seconds": 0.053811
+    },
+    {
+      "run": 36,
+      "seconds": 0.05425
+    },
+    {
+      "run": 37,
+      "seconds": 0.054394
+    },
+    {
+      "run": 38,
+      "seconds": 0.059248
+    },
+    {
+      "run": 39,
+      "seconds": 0.068088
+    },
+    {
+      "run": 40,
+      "seconds": 0.054094
+    },
+    {
+      "run": 41,
+      "seconds": 0.053311
+    },
+    {
+      "run": 42,
+      "seconds": 0.054483
+    },
+    {
+      "run": 43,
+      "seconds": 0.05835
+    },
+    {
+      "run": 44,
+      "seconds": 0.053859
+    },
+    {
+      "run": 45,
+      "seconds": 0.053061
+    },
+    {
+      "run": 46,
+      "seconds": 0.054847
+    },
+    {
+      "run": 47,
+      "seconds": 0.053165
+    },
+    {
+      "run": 48,
+      "seconds": 0.055949
+    },
+    {
+      "run": 49,
+      "seconds": 0.057907
+    },
+    {
+      "run": 50,
+      "seconds": 0.05361
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 0.055509,
+    "trimmed_mean_seconds": 0.05531,
+    "std_seconds": 0.002623,
+    "min_seconds": 0.052445,
+    "max_seconds": 0.068088,
+    "median_seconds": 0.054666,
+    "p95_seconds": 0.059248
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "torch_version": "2.10.0",
+    "transformers_version": "5.25.1",
+    "tokenizers_version": "0.23.3",
+    "numpy_version": "2.5.5",
+    "pillow_version": "12.1.1",
+    "torch_intra_op_threads": 4,
+    "torch_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-03T00:23:07.775538+00:00",
+    "min_warmup_seconds": 2.0
+  },
+  "output_metrics": {
+    "generated_tokens": 14,
+    "prompt_tokens": 18,
+    "output_text": "Das Wetter ist heute sch\u00f6n, also machen wir einen Spaziergang im Park."
+  }
+}

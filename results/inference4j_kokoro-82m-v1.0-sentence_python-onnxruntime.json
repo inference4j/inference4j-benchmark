@@ -1,0 +1,252 @@
+{
+  "inference4j_model_id": "inference4j/kokoro-82m-v1.0",
+  "framework": "python-onnxruntime",
+  "model_name": "Kokoro 82M v1.0",
+  "task_type": "text-to-speech",
+  "device": "cpu",
+  "input_description": "sentence, 44 characters; timed: misaki G2P, chunking, inference, waveform post-processing",
+  "load_seconds": 1.756417,
+  "warmup_runs": 5,
+  "measured_runs": 50,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 1.385403
+    },
+    {
+      "run": 2,
+      "seconds": 1.528844
+    },
+    {
+      "run": 3,
+      "seconds": 1.41743
+    },
+    {
+      "run": 4,
+      "seconds": 1.344949
+    },
+    {
+      "run": 5,
+      "seconds": 1.641592
+    },
+    {
+      "run": 6,
+      "seconds": 1.432455
+    },
+    {
+      "run": 7,
+      "seconds": 1.446413
+    },
+    {
+      "run": 8,
+      "seconds": 1.33441
+    },
+    {
+      "run": 9,
+      "seconds": 1.409145
+    },
+    {
+      "run": 10,
+      "seconds": 1.418399
+    },
+    {
+      "run": 11,
+      "seconds": 1.607713
+    },
+    {
+      "run": 12,
+      "seconds": 1.486042
+    },
+    {
+      "run": 13,
+      "seconds": 1.419389
+    },
+    {
+      "run": 14,
+      "seconds": 1.5238
+    },
+    {
+      "run": 15,
+      "seconds": 1.354717
+    },
+    {
+      "run": 16,
+      "seconds": 1.238546
+    },
+    {
+      "run": 17,
+      "seconds": 1.212622
+    },
+    {
+      "run": 18,
+      "seconds": 1.247195
+    },
+    {
+      "run": 19,
+      "seconds": 1.226733
+    },
+    {
+      "run": 20,
+      "seconds": 1.345248
+    },
+    {
+      "run": 21,
+      "seconds": 1.31937
+    },
+    {
+      "run": 22,
+      "seconds": 1.289074
+    },
+    {
+      "run": 23,
+      "seconds": 1.268197
+    },
+    {
+      "run": 24,
+      "seconds": 1.409249
+    },
+    {
+      "run": 25,
+      "seconds": 1.161588
+    },
+    {
+      "run": 26,
+      "seconds": 1.331393
+    },
+    {
+      "run": 27,
+      "seconds": 1.452151
+    },
+    {
+      "run": 28,
+      "seconds": 1.069819
+    },
+    {
+      "run": 29,
+      "seconds": 1.366204
+    },
+    {
+      "run": 30,
+      "seconds": 1.358961
+    },
+    {
+      "run": 31,
+      "seconds": 1.368258
+    },
+    {
+      "run": 32,
+      "seconds": 1.226701
+    },
+    {
+      "run": 33,
+      "seconds": 1.492286
+    },
+    {
+      "run": 34,
+      "seconds": 1.448534
+    },
+    {
+      "run": 35,
+      "seconds": 1.484608
+    },
+    {
+      "run": 36,
+      "seconds": 1.374386
+    },
+    {
+      "run": 37,
+      "seconds": 1.393924
+    },
+    {
+      "run": 38,
+      "seconds": 1.503883
+    },
+    {
+      "run": 39,
+      "seconds": 1.333796
+    },
+    {
+      "run": 40,
+      "seconds": 1.320347
+    },
+    {
+      "run": 41,
+      "seconds": 1.433808
+    },
+    {
+      "run": 42,
+      "seconds": 1.386138
+    },
+    {
+      "run": 43,
+      "seconds": 1.322815
+    },
+    {
+      "run": 44,
+      "seconds": 1.423476
+    },
+    {
+      "run": 45,
+      "seconds": 1.365783
+    },
+    {
+      "run": 46,
+      "seconds": 1.269556
+    },
+    {
+      "run": 47,
+      "seconds": 1.364985
+    },
+    {
+      "run": 48,
+      "seconds": 1.443877
+    },
+    {
+      "run": 49,
+      "seconds": 1.328051
+    },
+    {
+      "run": 50,
+      "seconds": 1.482673
+    }
+  ],
+  "statistics": {
+    "mean_seconds": 1.376299,
+    "trimmed_mean_seconds": 1.377157,
+    "std_seconds": 0.107766,
+    "min_seconds": 1.069819,
+    "max_seconds": 1.641592,
+    "median_seconds": 1.371322,
+    "p95_seconds": 1.528844
+  },
+  "metadata": {
+    "python_version": "3.13.0",
+    "onnxruntime_version": "1.28.0",
+    "torch_version": "2.10.0",
+    "transformers_version": "5.25.1",
+    "tokenizers_version": "0.23.3",
+    "numpy_version": "2.5.5",
+    "pillow_version": "12.1.1",
+    "misaki_version": "0.9.4",
+    "spacy_version": "3.8.18",
+    "ort_intra_op_threads": 4,
+    "ort_inter_op_threads": 1,
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "logical_cores": 14,
+    "cpu_model": "Apple M4 Pro",
+    "physical_cores": 14,
+    "performance_cores": 10,
+    "efficiency_cores": 4,
+    "ram_gb": 48,
+    "timestamp": "2026-12-03T00:30:09.343556+00:00",
+    "min_warmup_seconds": 2.0
+  },
+  "variant": "sentence",
+  "output_metrics": {
+    "audio_seconds": 3.25,
+    "sample_rate": 24000,
+    "phonemes": 48,
+    "chunks": 1
+  }
+}
