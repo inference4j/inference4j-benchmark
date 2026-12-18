@@ -1,0 +1,188 @@
+{
+  "inference4j_model_id" : "inference4j/pp-ocrv6-small-rec",
+  "framework" : "inference4j",
+  "model_name" : "PaddleTextRecognizer.small()",
+  "task_type" : "text-recognition",
+  "device" : "cpu",
+  "input_description" : "IAM test lines, first 10 of the sample cycled (1107-2454 x 128 px, decoded); timed: recognize(image) with the preset's defaults (resize, inference, decoding); PNG decoding excluded; ORT intra-op 4 / inter-op 1",
+  "load_seconds" : 0.055718,
+  "warmup_runs" : 5,
+  "measured_runs" : 50,
+  "runs" : [ {
+    "run" : 1,
+    "seconds" : 0.017825
+  }, {
+    "run" : 2,
+    "seconds" : 0.02174
+  }, {
+    "run" : 3,
+    "seconds" : 0.022366
+  }, {
+    "run" : 4,
+    "seconds" : 0.022663
+  }, {
+    "run" : 5,
+    "seconds" : 0.013348
+  }, {
+    "run" : 6,
+    "seconds" : 0.018702
+  }, {
+    "run" : 7,
+    "seconds" : 0.024168
+  }, {
+    "run" : 8,
+    "seconds" : 0.019197
+  }, {
+    "run" : 9,
+    "seconds" : 0.028904
+  }, {
+    "run" : 10,
+    "seconds" : 0.023879
+  }, {
+    "run" : 11,
+    "seconds" : 0.017479
+  }, {
+    "run" : 12,
+    "seconds" : 0.021772
+  }, {
+    "run" : 13,
+    "seconds" : 0.019831
+  }, {
+    "run" : 14,
+    "seconds" : 0.021538
+  }, {
+    "run" : 15,
+    "seconds" : 0.012786
+  }, {
+    "run" : 16,
+    "seconds" : 0.017656
+  }, {
+    "run" : 17,
+    "seconds" : 0.022926
+  }, {
+    "run" : 18,
+    "seconds" : 0.019954
+  }, {
+    "run" : 19,
+    "seconds" : 0.028295
+  }, {
+    "run" : 20,
+    "seconds" : 0.022679
+  }, {
+    "run" : 21,
+    "seconds" : 0.017259
+  }, {
+    "run" : 22,
+    "seconds" : 0.021936
+  }, {
+    "run" : 23,
+    "seconds" : 0.019816
+  }, {
+    "run" : 24,
+    "seconds" : 0.021648
+  }, {
+    "run" : 25,
+    "seconds" : 0.014199
+  }, {
+    "run" : 26,
+    "seconds" : 0.018111
+  }, {
+    "run" : 27,
+    "seconds" : 0.022693
+  }, {
+    "run" : 28,
+    "seconds" : 0.018925
+  }, {
+    "run" : 29,
+    "seconds" : 0.028213
+  }, {
+    "run" : 30,
+    "seconds" : 0.022603
+  }, {
+    "run" : 31,
+    "seconds" : 0.017416
+  }, {
+    "run" : 32,
+    "seconds" : 0.023143
+  }, {
+    "run" : 33,
+    "seconds" : 0.019861
+  }, {
+    "run" : 34,
+    "seconds" : 0.021389
+  }, {
+    "run" : 35,
+    "seconds" : 0.012825
+  }, {
+    "run" : 36,
+    "seconds" : 0.017747
+  }, {
+    "run" : 37,
+    "seconds" : 0.022929
+  }, {
+    "run" : 38,
+    "seconds" : 0.019041
+  }, {
+    "run" : 39,
+    "seconds" : 0.029231
+  }, {
+    "run" : 40,
+    "seconds" : 0.023142
+  }, {
+    "run" : 41,
+    "seconds" : 0.017162
+  }, {
+    "run" : 42,
+    "seconds" : 0.023518
+  }, {
+    "run" : 43,
+    "seconds" : 0.020752
+  }, {
+    "run" : 44,
+    "seconds" : 0.022054
+  }, {
+    "run" : 45,
+    "seconds" : 0.013024
+  }, {
+    "run" : 46,
+    "seconds" : 0.017683
+  }, {
+    "run" : 47,
+    "seconds" : 0.024807
+  }, {
+    "run" : 48,
+    "seconds" : 0.019036
+  }, {
+    "run" : 49,
+    "seconds" : 0.027909
+  }, {
+    "run" : 50,
+    "seconds" : 0.022687
+  } ],
+  "statistics" : {
+    "mean_seconds" : 0.020769,
+    "trimmed_mean_seconds" : 0.020759,
+    "std_seconds" : 0.004014,
+    "min_seconds" : 0.012786,
+    "max_seconds" : 0.029231,
+    "median_seconds" : 0.021464,
+    "p95_seconds" : 0.028295
+  },
+  "metadata" : {
+    "java_version" : "25.0.5.1",
+    "java_vendor" : "Red Hat, Inc.",
+    "jvm" : "OpenJDK 64-Bit Server VM 25.0.5.1+2",
+    "onnxruntime_version" : "1.28.0",
+    "inference4j_version" : "0.16.0-trocr128",
+    "inference4j_repository" : "mavenLocal, then mavenCentral",
+    "ort_intra_op_threads" : 4,
+    "ort_inter_op_threads" : 1,
+    "os" : "Linux 7.3.8-200.fc44.x86_64",
+    "arch" : "amd64",
+    "logical_cores" : 12,
+    "cpu_model" : "12th Gen Intel(R) Core(TM) i5-12400",
+    "ram_gb" : 31,
+    "timestamp" : "2026-12-18T02:11:35.221699347Z",
+    "min_warmup_seconds" : 0.0
+  }
+}

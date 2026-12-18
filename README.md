@@ -12,7 +12,7 @@ The repository has two harnesses that write the same JSON format into one shared
   the chart script.
 
 Models covered: image classification, CLIP, object detection, pose estimation (RTMO), promptable segmentation
-(SAM 2.1), text detection (CRAFT), OCR (PP-OCRv6), sentence embeddings, reranking, text classification, zero-shot
+(SAM 2.1), text detection (CRAFT), OCR (PP-OCRv6), handwriting recognition (TrOCR), sentence embeddings, reranking, text classification, zero-shot
 classification, prompt injection detection, named entities and PII (GLiNER), punctuation restoration, translation
 (Marian), summarization (Flan-T5), text generation (GPT-2), speech recognition (Wav2Vec2, Moonshine), voice activity
 detection (Silero), speech synthesis (Kitten TTS, Kokoro) and the English phonemizer. The `onnxruntime-genai`
@@ -30,6 +30,8 @@ results/    every result file, tracked in git
   charts/                                SVG charts, one per model family (charts.py)
   detectors-191.md                       object detector report (latency + COCO subset AP)
   coco191/                               subset image list, per-run AP (ap.jsonl), joined table (detectors-191.json)
+  trocr-128.md                           handwriting recognition report (latency + IAM subset error rates)
+  iam128/                                error rates and agreement with transformers (summary.json)
 ```
 
 Result files are named after the inference4j model id and the framework that produced them, for example
@@ -95,6 +97,17 @@ cd java
 
 `--mode latency` writes the latency JSON to `../results`; `--mode coco` writes COCO-format detections to `--dets-dir`.
 
+Text line recognizers on handwriting (one preset per JVM; see `results/trocr-128.md` for the full procedure):
+
+```
+cd java
+./gradlew runRecognizers --args="--preset trocr-small-handwritten --mode both --lines-dir $IAM --out-dir $IAM/java"
+```
+
+`--mode read` writes what the recognizer reads on every line to `--out-dir`; `--mode latency` writes the latency
+JSON to `../results`. Presets: `trocr-small-handwritten`, `trocr-base-handwritten`, `trocr-small-printed`,
+`trocr-base-printed`, `pp-ocrv6-small-rec`, `pp-ocrv6-tiny-rec`. They need a release that contains `TrOcrRecognizer`.
+
 ## Running the Python side
 
 Requirements: Python 3.11+ in a virtual environment outside or ignored by the repository.
@@ -121,6 +134,12 @@ run the scripts of the newer models one by one.
 The `*_ort.py` scripts read the ONNX files from the inference4j model cache (`$INFERENCE4J_CACHE_DIR`, else
 `~/.cache/inference4j`): run the Java benchmark first. `requirements.txt` pins `onnxruntime` to the version the
 Java side uses (1.28.0). Per-model setup and differences: `python/BENCHMARK_NOTES.md`.
+
+IAM handwriting scripts (`python/iam128/`): `make_subset.py` (writes the fixed 500-line sample of the IAM test
+set as PNG files), `ref_trocr.py` (Hugging Face `transformers` on the original TrOCR checkpoints), `evaluate.py`
+(character and word error rates, and how often inference4j reads the same text as `transformers`). The IAM lines
+are written to a scratch folder you pass in; IAM is published for non-commercial research and is not part of the
+repository.
 
 COCO accuracy scripts (`python/coco191/`): `make_subset.py` (downloads the fixed 500-image subset),
 `ref_detect.py` (authors' pre- and post-processing on the same ONNX files inference4j runs), `evaluate.py`

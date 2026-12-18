@@ -58,6 +58,7 @@ scripts take `--variant sentence|paragraph`.
 | Flan-T5 small | `transformers` `generate` | yes | greedy |
 | GPT-2 | `transformers` `generate` | yes | greedy, 32 new tokens |
 | Moonshine streaming tiny / small | `transformers` `MoonshineStreamingForConditionalGeneration` | yes | different weights: 8-bit `.ort` graphs vs float32 PyTorch |
+| TrOCR small / base, handwritten / printed | `transformers` `VisionEncoderDecoderModel.generate` | no | greedy, 64 new tokens; accuracy on IAM lines rather than the three-run latency comparison: `iam128/`, `results/trocr-128.md` |
 | Kitten TTS 2 nano | `kittenml` 0.9.9 (onnxruntime 1.32.0) | yes | see below |
 | Kokoro 82M v1.0 | `kokoro` 0.9.4 (PyTorch) | yes | different weights: int8 ONNX vs float32 PyTorch |
 | EnglishPhonemizer | `misaki` 0.9.4 | no | lexicon and rule code; its ONNX fallback does not run on these inputs |
